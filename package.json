@@ -1,0 +1,20 @@
+{
+  "name": "tank-trouble-arena",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Self-contained pure-CPU Tank Trouble AI Arena (V1 Classic, V2 Inertia, OOD/UniTank 27-world blind physics) with fast search champions & curated LLM bot ladder",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "serve": "node serve.mjs",
+    "list": "node run_arena.mjs --list",
+    "test": "node test_smoke.mjs",
+    "bench:v1": "node run_arena.mjs --engine v1 --red v1_fast --green llm_v1_t1_a --games 20 --workers 4",
+    "bench:v2": "node run_arena.mjs --engine v2 --red v2_fast --green llm_v2_t1_a --games 20 --workers 4",
+    "bench:ffa": "node run_arena.mjs --engine v1 --mode ffa --bots llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a --games 12 --workers 4",
+    "bench:ood": "node run_arena.mjs --engine ood --world all_presets --red ood_fast --green ut_v43_u3 --games 14 --workers 4",
+    "elo:example": "node run_elo.mjs --engine v1 --bot ./bots/example_my_bot.js --games 8 --workers 4"
+  }
+}
