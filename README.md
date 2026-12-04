@@ -88,9 +88,13 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 同一个 bot 去打不同物理规则的地图。它看得到坦克和子弹怎么动，得自己从观察里判断冰面有多滑、子弹碰墙会怎么弹。这个引擎有 27 个世界。[试玩泛化引擎](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=zh)
 
-| 名次 | 策略 / 模型 | 运行 ID | Elo |
-| ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · 泛化 · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 |
+| 策略 | 运行 ID | 评测参考 Elo | 用途 |
+| --- | --- | ---: | --- |
+| [SOTAAAAA · 泛化 · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 | 默认试玩策略 |
+| [SysID-V4.3 U3](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 2176.8 | 评测对手 |
+| [SysID-V4 U1](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 2011.2 | 评测对手 |
+
+[Elo 评测脚本](run_elo.mjs)用表里的固定参考分和新策略的对战成绩估算 Elo。胜一局计 1 分，平一局计半分。
 
 ## 提交你的策略
 

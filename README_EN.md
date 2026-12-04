@@ -88,9 +88,13 @@ Momentum carries the tank through turns, so every bot has to plan when to brake.
 
 The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds. [Play UniTank](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=en)
 
-| Rank | Strategy / model | Run ID | Elo |
-| ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 |
+| Strategy | Run ID | Reference Elo | Role |
+| --- | --- | ---: | --- |
+| [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 | Default opponent in the demo |
+| [SysID-V4.3 U3](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 2176.8 | Evaluation opponent |
+| [SysID-V4 U1](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 2011.2 | Evaluation opponent |
+
+The [Elo evaluator](run_elo.mjs) estimates a new strategy’s rating from its results against these fixed references. A win counts as one point and a draw as half a point.
 
 ## Submit a Bot
 
