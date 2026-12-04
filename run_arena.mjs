@@ -30,7 +30,7 @@ const DEFAULT_MATCHES = {
 
 function buildBotIndex() {
   const map = new Map();
-  for (const grp of ['champions', 'baselines', 'llm_v1', 'llm_v2', 'ood_anchors']) {
+  for (const grp of ['champions', 'baselines', 'llm_v1', 'llm_v2', 'ood_anchors', 'ood_research']) {
     for (const b of MANIFEST[grp] || []) {
       const entry = { ...b, group: grp };
       map.set(b.id, entry);
@@ -120,10 +120,10 @@ Options:
       ['BASELINES', MANIFEST.baselines || [], 'v1_elo'],
       ['CLASSIC OPPONENTS', MANIFEST.llm_v1, 'v1_elo'],
       ['INERTIA OPPONENTS', MANIFEST.llm_v2, 'v2_elo'],
-      ['UNITANK REFERENCE OPPONENTS', MANIFEST.ood_anchors, 'ood_v1_elo'],
+      ['UNITANK REFERENCE OPPONENTS', [...MANIFEST.ood_anchors, ...(MANIFEST.ood_research || [])], 'ood_v1_elo'],
     ];
     for (const [title, bots, rating] of groups) {
-      const active = bots.filter(bot => !bot.archived);
+      const active = bots.filter(bot => !bot.archived || Number.isFinite(bot[rating]));
       if (!active.length) continue;
       console.log(`
 === ${title} ===`);

@@ -37,7 +37,7 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 Try [SOTAAAAA for Classic](bots/champions/bot_v1_fast.js), [the Inertia version](bots/champions/bot_v2_fast.js), and [the UniTank version](bots/champions/ood/ood_clean.js). [AlphaTank V6.5](bots/baselines/alphatank_ego.js) offers a reinforcement-learning opponent in Classic.
 
-All three ratings tables record results on earlier physics. Version 1.1.0 fixes muzzle placement, wall corners, and same-tick collisions, and updates the champions’ shot predictors. Compare strategies on the same engine version and seeds.
+These standings use the fixed collision rules in 1.1.0. Each engine has its own round robin, with both spawn sides played on each map. Wins count as one point, draws as half a point, and the mean Elo is 1500 in each engine. Each matchup has 16 games in Classic and Inertia, and 108 across 27 UniTank worlds. Some strategies use randomness or time-limited search, so reruns can vary. [Match records and settings](docs/elo-v1.1.0.json)
 
 - **Our strategies** include SOTAAAAA for Classic, SOTAAAAA · Inertia, and SOTAAAAA · UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
@@ -53,52 +53,62 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mode.
 
-| Rank | Strategy / model | Run ID | Elo |
+| Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2427.9 |
-| 2 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 2079.1 |
-| 3 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1969.3 |
-| 4 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1954.7 |
-| 5 | [Gemini 4 Hydrogen · Classic entry](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1948.1 |
-| 6 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1880.0 |
-| 7 | [Gemini 4 Hydrogen · Ricochet and evasion](bots/baselines/pro_tactician.js) | `pro_tactician` | 1868.9 |
-| 8 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1848.7 |
-| 9 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1739.6 |
-| 10 | [DeepSeek V4.1 Flash · Reasoning](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1722.0 |
-| 11 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1709.3 |
-| 12 | [Doubao Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1502.4 |
-| 13 | [Qwen 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1456.4 |
-| 14 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1450.8 |
-| 15 | [GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1445.2 |
-| 16 | [Doubao Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1412.5 |
-| 17 | [DeepSeek V4.1 Flash · Direct](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1269.9 |
-| 18 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1159.1 |
-| 19 | [Doubao Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 970.6 |
+| 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2027.6 |
+| 2 | [ASleepyTree](bots/baselines/alphatank_ego.js) | `alphatank_ego` | 1775.9 |
+| 3 | [Gemini 4 Hydrogen · Ricochet and evasion](bots/baselines/pro_tactician.js) | `pro_tactician` | 1732.8 |
+| 4 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 1670.0 |
+| 5 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1640.8 |
+| 6 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1633.9 |
+| 7 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1616.5 |
+| 8 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1599.3 |
+| 9 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1583.6 |
+| 10 | [Gemini 4 Hydrogen · Classic entry](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1566.9 |
+| 11 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1540.0 |
+| 12 | [Doubao Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1445.8 |
+| 13 | [DeepSeek V4.1 Flash · Reasoning](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1421.1 |
+| 14 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1406.6 |
+| 15 | [Qwen 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1381.0 |
+| 16 | [GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1370.1 |
+| 17 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1364.5 |
+| 18 | [Doubao Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1347.6 |
+| 19 | [DeepSeek V4.1 Flash · Direct](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1265.8 |
+| 20 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1077.7 |
+| 21 | [Doubao Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 1032.5 |
 
 ### V2 Inertia
 
-Momentum carries the tank through turns, so every bot has to plan when to brake. All six rated strategies are listed. Six other opponents are playable and await ratings.
+Tanks carry momentum, so strategies have to plan their turns and stops.
 
-| Rank | Strategy / model | Run ID | Elo |
+| Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · Inertia · ASleepyTree](bots/champions/bot_v2_fast.js) | `sotaaaaa-inertia` | 2085.9 |
-| 2 | [GPT-6.2 Astra](bots/llm_v2/llm_v2_t1_a.js) | `inertia-advanced-1` | 1791.3 |
-| 3 | [Gemini 4 Argon](bots/llm_v2/llm_v2_t1_b.js) | `inertia-advanced-2` | 1734.5 |
-| 4 | [GPT-6.2 Sol](bots/llm_v2/llm_v2_t1_c.js) | `inertia-advanced-3` | 1704.6 |
-| 5 | [Gemini 3.8 Flash](bots/llm_v2/llm_v2_t2_c.js) | `inertia-intermediate-3` | 1400.1 |
-| 6 | [DeepSeek V4.1 Flash](bots/llm_v2/llm_v2_t2_d.js) | `inertia-intermediate-4` | 1262.4 |
+| 1 | [SOTAAAAA · Inertia · ASleepyTree](bots/champions/bot_v2_fast.js) | `sotaaaaa-inertia` | 1897.4 |
+| 2 | [Claude Opus 5.5](bots/llm_v2/llm_v2_t1_d.js) | `inertia-advanced-4` | 1710.6 |
+| 3 | [Gemini 4 Argon](bots/llm_v2/llm_v2_t1_b.js) | `inertia-advanced-2` | 1661.6 |
+| 4 | [GPT-6.2 Astra](bots/llm_v2/llm_v2_t1_a.js) | `inertia-advanced-1` | 1641.6 |
+| 5 | [GPT-6.2 Sol](bots/llm_v2/llm_v2_t1_c.js) | `inertia-advanced-3` | 1594.9 |
+| 6 | [Gemini 4 Carbon](bots/llm_v2/llm_v2_t1_e.js) | `inertia-advanced-5` | 1518.2 |
+| 7 | [Doubao Seed 2.1 Lite](bots/llm_v2/llm_v2_t2_b.js) | `inertia-intermediate-2` | 1468.7 |
+| 8 | [Claude Sonnet 5.5](bots/llm_v2/llm_v2_t1_f.js) | `inertia-advanced-6` | 1450.8 |
+| 9 | [DeepSeek V4.1 Flash · Arena](bots/llm_v2/llm_v2_t2_a.js) | `inertia-intermediate-1` | 1434.8 |
+| 10 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1358.3 |
+| 11 | [GPT-6 Luna](bots/llm_v2/llm_v2_t2_e.js) | `inertia-intermediate-5` | 1338.7 |
+| 12 | [Gemini 3.8 Flash](bots/llm_v2/llm_v2_t2_c.js) | `inertia-intermediate-3` | 1304.7 |
+| 13 | [DeepSeek V4.1 Flash · Inertia match](bots/llm_v2/llm_v2_t2_d.js) | `inertia-intermediate-4` | 1119.7 |
 
 ### UniTank · Generalization Engine
 
 The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds. [Play UniTank](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=en)
 
-| Strategy | Run ID | Reference Elo | Role |
-| --- | --- | ---: | --- |
-| [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 | Default opponent in the demo |
-| [SysID-V4.3 U3](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 2176.8 | Evaluation opponent |
-| [SysID-V4 U1](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 2011.2 | Evaluation opponent |
-
-The evaluator uses these three fixed references to estimate candidate ratings.
+| Rank | Strategy / Model | Run ID | Elo |
+| ---: | --- | --- | ---: |
+| 1 | [ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 1604.8 |
+| 2 | [SysID-V4.6 U1 · ASleepyTree](bots/ood_archive/ut_v46_u1.js) | `ut_v46_u1` | 1575.3 |
+| 3 | [SysID-V4.5 U1 · ASleepyTree](bots/ood_archive/ut_v45_u1.js) | `ut_v45_u1` | 1567.0 |
+| 4 | [SysID-V4.3 U3 · ASleepyTree](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 1530.5 |
+| 5 | [SysID-V4 U1 · ASleepyTree](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 1483.5 |
+| 6 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1239.0 |
 
 ## Challenge SOTAAAAA and submit your strategy
 
@@ -118,6 +128,6 @@ node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --worker
 ```
 
 - **Head-to-head win rate** is wins divided by all games. Also report the **match score**, which counts each draw as half a win. A score above 50% means your strategy led that match.
-- **Elo** uses multiple opponents at fixed reference ratings. The evaluator finds the rating that best explains your results using the Elo expected-score curve and reports a 95% confidence interval. For your rating `R` and an opponent rated `A`, the expected score is `1 / (1 + 10^((A - R) / 400))`. `--games` is per opponent for this command. The estimates are provisional while the anchors retain their historical ratings. Compare Elo within the same engine version and evaluation setup. The UniTank Elo command uses eight blind test worlds. [Elo evaluator](run_elo.mjs)
+- **Elo** uses the updated standings as fixed opponent ratings. For a candidate rated `R` and an opponent rated `A`, expected score is `1 / (1 + 10^((A - R) / 400))`. The ladder jointly fits all results with a half-point of smoothing per side and matchup. The submission tool fits only the candidate rating and reports an approximate 95% confidence interval. Set `--games` per opponent to an even number in Classic and Inertia, or a multiple of 54 in UniTank so all 27 worlds are played from both spawn sides. [Elo evaluator](run_elo.mjs)
 
 [See the bot interface and starter example](BOT_GUIDE.md)

@@ -87,4 +87,4 @@ node run_arena.mjs --engine v1 --red ./my_bot.js --green sotaaaaa --games 20 --w
 
 - **V2 惯性引擎（`engines/v2/game_v2.js`）**：坦克具有线速度加速度（`state.self.speed`）与转向角速度（`state.self.omega`），急刹/急转有惯性滑移；用 `--engine v2` 测试。
 - **OOD / UniTank 引擎（`engines/ood/unitank_game.js`）**：开启 `hideConfig: true` 后隐藏物理参数（冰面、高弹、连射反弹、后坐力、致死墙、引力/风场等 27 个世界），策略需通过连续帧观测在线辨识物理特性；用 `--engine ood --world all_27` 测试。
-- **强化学习（RL）参考**：`bots/baselines/alphatank_ego.js` 展示了如何将 PyTorch 训出的轻量 Actor 网络（21 万 FP32 参数）通过 Base64 + 内嵌 WASM GEMV 核导出为单文件纯 JS，在纯 CPU 上单帧约 0.5ms 运行并达到 `2225 Elo`。
+- **强化学习（RL）参考**：`bots/baselines/alphatank_ego.js` 展示了如何将 PyTorch 训出的轻量 Actor 网络（21 万 FP32 参数）通过 Base64 + 内嵌 WASM GEMV 核导出为单文件纯 JS，在纯 CPU 上运行。[查看经典引擎榜单](README.md#v1-经典)

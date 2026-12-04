@@ -37,7 +37,7 @@ node serve.mjs
 
 1.1.0 推荐试玩 [经典搜索策略 SOTAAAAA](bots/champions/bot_v1_fast.js)、[惯性版](bots/champions/bot_v2_fast.js)、[UniTank 泛化版](bots/champions/ood/ood_clean.js)。经典模式也可以试 [AlphaTank V6.5](bots/baselines/alphatank_ego.js)，它用强化学习选择动作。
 
-三套评分表保留旧版引擎的成绩。1.1.0 修复了发射点、墙角碰撞和同帧判定，并更新了内置冠军的弹道预测。用 1.1.0 比强度时，以同版本、同种子的人机或策略对战记录为准。
+以下是 1.1.0 碰撞修正后重跑的成绩。三个引擎各自循环对战，同一张地图交换出生方，胜局计 1 分，平局计半分。每个引擎的平均 Elo 定为 1500。经典与惯性每对打 16 局，UniTank 在 27 个世界每对打 108 局。部分策略使用随机数或按时间限制搜索，重复运行可能有浮动。[完整对局战绩和评测参数](docs/elo-v1.1.0.json)
 
 - **自研策略**包括 SOTAAAAA（经典）、SOTAAAAA · 惯性和 SOTAAAAA · 泛化。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
 - **AlphaTank** 用强化学习选动作。首屏那场四车混战里，它和搜索冠军同场较量。
@@ -55,50 +55,60 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 | 名次 | 策略 / 模型 | 运行 ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2427.9 |
-| 2 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 2079.1 |
-| 3 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1969.3 |
-| 4 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1954.7 |
-| 5 | [Gemini 4 Hydrogen · 经典参赛](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1948.1 |
-| 6 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1880.0 |
-| 7 | [Gemini 4 Hydrogen · 反弹与避弹](bots/baselines/pro_tactician.js) | `pro_tactician` | 1868.9 |
-| 8 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1848.7 |
-| 9 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1739.6 |
-| 10 | [DeepSeek V4.1 Flash · 推理版](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1722.0 |
-| 11 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1709.3 |
-| 12 | [豆包 Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1502.4 |
-| 13 | [通义千问 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1456.4 |
-| 14 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1450.8 |
-| 15 | [智谱 GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1445.2 |
-| 16 | [豆包 Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1412.5 |
-| 17 | [DeepSeek V4.1 Flash · 直出版](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1269.9 |
-| 18 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1159.1 |
-| 19 | [豆包 Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 970.6 |
+| 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2027.6 |
+| 2 | [AlphaTank V6.5 · ASleepyTree](bots/baselines/alphatank_ego.js) | `alphatank_ego` | 1775.9 |
+| 3 | [Gemini 4 Hydrogen · 反弹与避弹](bots/baselines/pro_tactician.js) | `pro_tactician` | 1732.8 |
+| 4 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 1670.0 |
+| 5 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1640.8 |
+| 6 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1633.9 |
+| 7 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1616.5 |
+| 8 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1599.3 |
+| 9 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1583.6 |
+| 10 | [Gemini 4 Hydrogen · 经典参赛](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1566.9 |
+| 11 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1540.0 |
+| 12 | [豆包 Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1445.8 |
+| 13 | [DeepSeek V4.1 Flash · 推理版](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1421.1 |
+| 14 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1406.6 |
+| 15 | [通义千问 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1381.0 |
+| 16 | [智谱 GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1370.1 |
+| 17 | [示例策略](bots/example_my_bot.js) | `example_my_bot` | 1364.5 |
+| 18 | [豆包 Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1347.6 |
+| 19 | [DeepSeek V4.1 Flash · 直出版](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1265.8 |
+| 20 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1077.7 |
+| 21 | [豆包 Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 1032.5 |
 
 ### V2 惯性
 
-坦克会沿原方向滑行，策略得提前算好刹车和拐弯。下表是全部 6 个已有评分的策略。另有 6 个对手可以试玩，评分还没录入。
+坦克会沿原方向滑行，策略得提前算好刹车和拐弯。
 
 | 名次 | 策略 / 模型 | 运行 ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · 惯性 · ASleepyTree](bots/champions/bot_v2_fast.js) | `sotaaaaa-inertia` | 2085.9 |
-| 2 | [GPT-6.2 Astra](bots/llm_v2/llm_v2_t1_a.js) | `inertia-advanced-1` | 1791.3 |
-| 3 | [Gemini 4 Argon](bots/llm_v2/llm_v2_t1_b.js) | `inertia-advanced-2` | 1734.5 |
-| 4 | [GPT-6.2 Sol](bots/llm_v2/llm_v2_t1_c.js) | `inertia-advanced-3` | 1704.6 |
-| 5 | [Gemini 3.8 Flash](bots/llm_v2/llm_v2_t2_c.js) | `inertia-intermediate-3` | 1400.1 |
-| 6 | [DeepSeek V4.1 Flash](bots/llm_v2/llm_v2_t2_d.js) | `inertia-intermediate-4` | 1262.4 |
+| 1 | [SOTAAAAA · 惯性 · ASleepyTree](bots/champions/bot_v2_fast.js) | `sotaaaaa-inertia` | 1897.4 |
+| 2 | [Claude Opus 5.5](bots/llm_v2/llm_v2_t1_d.js) | `inertia-advanced-4` | 1710.6 |
+| 3 | [Gemini 4 Argon](bots/llm_v2/llm_v2_t1_b.js) | `inertia-advanced-2` | 1661.6 |
+| 4 | [GPT-6.2 Astra](bots/llm_v2/llm_v2_t1_a.js) | `inertia-advanced-1` | 1641.6 |
+| 5 | [GPT-6.2 Sol](bots/llm_v2/llm_v2_t1_c.js) | `inertia-advanced-3` | 1594.9 |
+| 6 | [Gemini 4 Carbon](bots/llm_v2/llm_v2_t1_e.js) | `inertia-advanced-5` | 1518.2 |
+| 7 | [豆包 Seed 2.1 Lite](bots/llm_v2/llm_v2_t2_b.js) | `inertia-intermediate-2` | 1468.7 |
+| 8 | [Claude Sonnet 5.5](bots/llm_v2/llm_v2_t1_f.js) | `inertia-advanced-6` | 1450.8 |
+| 9 | [DeepSeek V4.1 Flash · 竞技场](bots/llm_v2/llm_v2_t2_a.js) | `inertia-intermediate-1` | 1434.8 |
+| 10 | [示例策略](bots/example_my_bot.js) | `example_my_bot` | 1358.3 |
+| 11 | [GPT-6 Luna](bots/llm_v2/llm_v2_t2_e.js) | `inertia-intermediate-5` | 1338.7 |
+| 12 | [Gemini 3.8 Flash](bots/llm_v2/llm_v2_t2_c.js) | `inertia-intermediate-3` | 1304.7 |
+| 13 | [DeepSeek V4.1 Flash · 惯性赛](bots/llm_v2/llm_v2_t2_d.js) | `inertia-intermediate-4` | 1119.7 |
 
 ### UniTank 泛化引擎
 
 同一个 bot 去打不同物理规则的地图。它看得到坦克和子弹怎么动，得自己从观察里判断冰面有多滑、子弹碰墙会怎么弹。这个引擎有 27 个世界。[试玩泛化引擎](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=zh)
 
-| 策略 | 运行 ID | 评测参考 Elo | 用途 |
-| --- | --- | ---: | --- |
-| [SOTAAAAA · 泛化 · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 | 默认试玩策略 |
-| [SysID-V4.3 U3](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 2176.8 | 评测对手 |
-| [SysID-V4 U1](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 2011.2 | 评测对手 |
-
-评测脚本把这三项作为固定参考分，用候选策略的对局结果估算 Elo。
+| 名次 | 策略 / 模型 | 运行 ID | Elo |
+| ---: | --- | --- | ---: |
+| 1 | [SOTAAAAA · 泛化 · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 1604.8 |
+| 2 | [SysID-V4.6 U1 · ASleepyTree](bots/ood_archive/ut_v46_u1.js) | `ut_v46_u1` | 1575.3 |
+| 3 | [SysID-V4.5 U1 · ASleepyTree](bots/ood_archive/ut_v45_u1.js) | `ut_v45_u1` | 1567.0 |
+| 4 | [SysID-V4.3 U3 · ASleepyTree](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 1530.5 |
+| 5 | [SysID-V4 U1 · ASleepyTree](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 1483.5 |
+| 6 | [示例策略](bots/example_my_bot.js) | `example_my_bot` | 1239.0 |
 
 ## 挑战 SOTAAAAA，提交你的策略
 
@@ -118,6 +128,6 @@ node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --worker
 ```
 
 - **对战胜率**是胜局数除以总局数。也请附上**对战得分率**，每胜一局计 1 分，平一局计半分。得分率高于 50% 表示这组对局占优。
-- **Elo** 用多个参考对手的固定分数估算。脚本用 Elo 的预期得分公式找出最符合实际战绩的评分，并给出 95% 置信区间。设你的分数为 `R`，对手为 `A`，单局预期得分是 `1 / (1 + 10^((A - R) / 400))`。这条命令的 `--games` 指对每位参考对手的局数。当前锚点沿用旧版评分，估分仅供参考。Elo 在同一引擎版本和评测配置内比较。UniTank 的 Elo 脚本使用 8 个盲测世界。 [Elo 评测脚本](run_elo.mjs)
+- **Elo** 用榜单对手的新版分数作锚点。设候选分数为 `R`、对手为 `A`，预期得分是 `1 / (1 + 10^((A - R) / 400))`。榜单用所有对局联合拟合，每对双方各加半分平滑。投稿脚本固定对手分数，只拟合候选分数，并给出近似 95% 置信区间。`--games` 是对每个对手的局数。经典和惯性用偶数，UniTank 用 54 的倍数，每个世界都交换出生方。 [Elo 评测脚本](run_elo.mjs)
 
 [查看策略接口与示例](BOT_GUIDE.md)

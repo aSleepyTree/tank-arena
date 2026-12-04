@@ -1,0 +1,2681 @@
+{
+  "v1": {
+    "engine": "v1",
+    "version": "1.1.0",
+    "revision": "a1dedc72561907d2fce09e1832286afd4afe8089",
+    "games": 3360,
+    "seed": 560001,
+    "seedsPerWorld": 8,
+    "worlds": [
+      "standard"
+    ],
+    "fit": {
+      "meanElo": 1500,
+      "halfPointsPerPairSide": 0.5
+    },
+    "standings": [
+      {
+        "id": "v1_fast",
+        "runId": "sotaaaaa",
+        "name": "SOTAAAAA",
+        "nameZh": "SOTAAAAA",
+        "author": "ASleepyTree",
+        "file": "bots/champions/bot_v1_fast.js",
+        "elo": 2027.6,
+        "w": 305,
+        "l": 6,
+        "d": 9
+      },
+      {
+        "id": "alphatank_ego",
+        "runId": "alphatank_ego",
+        "name": "AlphaTank V6.5",
+        "nameZh": "AlphaTank V6.5",
+        "author": "ASleepyTree",
+        "file": "bots/baselines/alphatank_ego.js",
+        "elo": 1775.9,
+        "w": 254,
+        "l": 58,
+        "d": 8
+      },
+      {
+        "id": "pro_tactician",
+        "runId": "pro_tactician",
+        "name": "Gemini 4 Hydrogen · Ricochet and evasion",
+        "nameZh": "Gemini 4 Hydrogen · 反弹与避弹",
+        "author": "Gemini 4 Hydrogen",
+        "file": "bots/baselines/pro_tactician.js",
+        "elo": 1732.8,
+        "w": 234,
+        "l": 64,
+        "d": 22
+      },
+      {
+        "id": "llm_v1_t1_a",
+        "runId": "classic-advanced-1",
+        "name": "GPT-6.2 Sol · Classic",
+        "nameZh": "GPT-6.2 Sol · 经典",
+        "author": "GPT-6.2 Sol",
+        "file": "bots/llm_v1/llm_v1_t1_a.js",
+        "elo": 1670,
+        "w": 211,
+        "l": 83,
+        "d": 26
+      },
+      {
+        "id": "llm_v1_t1_f",
+        "runId": "classic-advanced-6",
+        "name": "Gemini 4 Argon · Classic",
+        "nameZh": "Gemini 4 Argon · 经典",
+        "author": "Gemini 4 Argon",
+        "file": "bots/llm_v1/llm_v1_t1_f.js",
+        "elo": 1640.8,
+        "w": 168,
+        "l": 61,
+        "d": 91
+      },
+      {
+        "id": "llm_v1_t1_b",
+        "runId": "classic-advanced-2",
+        "name": "GPT-6.2 Astra · Classic",
+        "nameZh": "GPT-6.2 Astra · 经典",
+        "author": "GPT-6.2 Astra",
+        "file": "bots/llm_v1/llm_v1_t1_b.js",
+        "elo": 1633.9,
+        "w": 204,
+        "l": 102,
+        "d": 14
+      },
+      {
+        "id": "llm_v1_t1_e",
+        "runId": "classic-advanced-5",
+        "name": "Claude Opus 5.5 · Classic",
+        "nameZh": "Claude Opus 5.5 · 经典",
+        "author": "Claude Opus 5.5",
+        "file": "bots/llm_v1/llm_v1_t1_e.js",
+        "elo": 1616.5,
+        "w": 184,
+        "l": 95,
+        "d": 41
+      },
+      {
+        "id": "llm_v1_t1_g",
+        "runId": "classic-advanced-7",
+        "name": "Claude Sonnet 5.5 · Classic",
+        "nameZh": "Claude Sonnet 5.5 · 经典",
+        "author": "Claude Sonnet 5.5",
+        "file": "bots/llm_v1/llm_v1_t1_g.js",
+        "elo": 1599.3,
+        "w": 153,
+        "l": 77,
+        "d": 90
+      },
+      {
+        "id": "llm_v1_t1_c",
+        "runId": "classic-advanced-3",
+        "name": "Gemini 4 Carbon · Classic",
+        "nameZh": "Gemini 4 Carbon · 经典",
+        "author": "Gemini 4 Carbon",
+        "file": "bots/llm_v1/llm_v1_t1_c.js",
+        "elo": 1583.6,
+        "w": 140,
+        "l": 76,
+        "d": 104
+      },
+      {
+        "id": "llm_v1_t1_d",
+        "runId": "classic-advanced-4",
+        "name": "Gemini 4 Hydrogen · Classic entry",
+        "nameZh": "Gemini 4 Hydrogen · 经典参赛",
+        "author": "Gemini 4 Hydrogen",
+        "file": "bots/llm_v1/llm_v1_t1_d.js",
+        "elo": 1566.9,
+        "w": 140,
+        "l": 89,
+        "d": 91
+      },
+      {
+        "id": "llm_v1_t2_b",
+        "runId": "classic-intermediate-2",
+        "name": "Gemini 3.8 Flash · Classic",
+        "nameZh": "Gemini 3.8 Flash · 经典",
+        "author": "Gemini 3.8 Flash",
+        "file": "bots/llm_v1/llm_v1_t2_b.js",
+        "elo": 1540,
+        "w": 134,
+        "l": 104,
+        "d": 82
+      },
+      {
+        "id": "llm_v1_t2_c",
+        "runId": "classic-intermediate-3",
+        "name": "Doubao Seed 2.1 Lite · Classic",
+        "nameZh": "豆包 Seed 2.1 Lite · 经典",
+        "author": "Doubao Seed 2.1 Lite",
+        "file": "bots/llm_v1/llm_v1_t2_c.js",
+        "elo": 1445.8,
+        "w": 109,
+        "l": 153,
+        "d": 58
+      },
+      {
+        "id": "llm_v1_t2_a",
+        "runId": "classic-intermediate-1",
+        "name": "DeepSeek V4.1 Flash · Classic · Reasoning",
+        "nameZh": "DeepSeek V4.1 Flash · 经典 · 推理版",
+        "author": "DeepSeek V4.1 Flash",
+        "file": "bots/llm_v1/llm_v1_t2_a.js",
+        "elo": 1421.1,
+        "w": 109,
+        "l": 172,
+        "d": 39
+      },
+      {
+        "id": "llm_v1_t2_e",
+        "runId": "classic-intermediate-5",
+        "name": "Kimi K2.6 · Classic",
+        "nameZh": "Kimi K2.6 · 经典",
+        "author": "Kimi K2.6",
+        "file": "bots/llm_v1/llm_v1_t2_e.js",
+        "elo": 1406.6,
+        "w": 61,
+        "l": 135,
+        "d": 124
+      },
+      {
+        "id": "llm_v1_t2_d",
+        "runId": "classic-intermediate-4",
+        "name": "Qwen 3.8 Max · Classic",
+        "nameZh": "通义千问 3.8 Max · 经典",
+        "author": "Qwen 3.8 Max",
+        "file": "bots/llm_v1/llm_v1_t2_d.js",
+        "elo": 1381,
+        "w": 95,
+        "l": 188,
+        "d": 37
+      },
+      {
+        "id": "llm_v1_t2_f",
+        "runId": "classic-intermediate-6",
+        "name": "GLM 5.3 · Classic",
+        "nameZh": "智谱 GLM 5.3 · 经典",
+        "author": "GLM 5.3",
+        "file": "bots/llm_v1/llm_v1_t2_f.js",
+        "elo": 1370.1,
+        "w": 87,
+        "l": 188,
+        "d": 45
+      },
+      {
+        "id": "example_my_bot",
+        "runId": "example_my_bot",
+        "name": "Example Starter Bot",
+        "nameZh": "示例策略",
+        "file": "bots/example_my_bot.js",
+        "elo": 1364.5,
+        "w": 56,
+        "l": 161,
+        "d": 103
+      },
+      {
+        "id": "llm_v1_t2_g",
+        "runId": "classic-intermediate-7",
+        "name": "Doubao Seed 2.1 Pro · Classic",
+        "nameZh": "豆包 Seed 2.1 Pro · 经典",
+        "author": "Doubao Seed 2.1 Pro",
+        "file": "bots/llm_v1/llm_v1_t2_g.js",
+        "elo": 1347.6,
+        "w": 67,
+        "l": 184,
+        "d": 69
+      },
+      {
+        "id": "llm_v1_t3_a",
+        "runId": "classic-starter-1",
+        "name": "DeepSeek V4.1 Flash · Classic · Direct",
+        "nameZh": "DeepSeek V4.1 Flash · 经典 · 直出版",
+        "author": "DeepSeek V4.1 Flash",
+        "file": "bots/llm_v1/llm_v1_t3_a.js",
+        "elo": 1265.8,
+        "w": 29,
+        "l": 200,
+        "d": 91
+      },
+      {
+        "id": "llm_v1_t3_b",
+        "runId": "classic-starter-2",
+        "name": "GPT-6 Luna · Classic",
+        "nameZh": "GPT-6 Luna · 经典",
+        "author": "GPT-6 Luna",
+        "file": "bots/llm_v1/llm_v1_t3_b.js",
+        "elo": 1077.7,
+        "w": 13,
+        "l": 277,
+        "d": 30
+      },
+      {
+        "id": "llm_v1_t3_c",
+        "runId": "classic-starter-3",
+        "name": "Doubao Seed 2.0 Lite · Classic",
+        "nameZh": "豆包 Seed 2.0 Lite · 经典",
+        "author": "Doubao Seed 2.0 Lite",
+        "file": "bots/llm_v1/llm_v1_t3_c.js",
+        "elo": 1032.5,
+        "w": 9,
+        "l": 289,
+        "d": 22
+      }
+    ],
+    "matchups": [
+      {
+        "a": "v1_fast",
+        "b": "alphatank_ego",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "pro_tactician",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_a",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_d",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_e",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_f",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t1_g",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_a",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_b",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_c",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_d",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_e",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_f",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t2_g",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t3_a",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v1_fast",
+        "b": "example_my_bot",
+        "w": 11,
+        "l": 0,
+        "d": 5
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "pro_tactician",
+        "w": 10,
+        "l": 6,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_a",
+        "w": 12,
+        "l": 3,
+        "d": 1
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_b",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_c",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_d",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_e",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_f",
+        "w": 12,
+        "l": 3,
+        "d": 1
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t1_g",
+        "w": 9,
+        "l": 6,
+        "d": 1
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_a",
+        "w": 10,
+        "l": 5,
+        "d": 1
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_b",
+        "w": 11,
+        "l": 5,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_d",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_e",
+        "w": 12,
+        "l": 1,
+        "d": 3
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_f",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t2_g",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t3_a",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "alphatank_ego",
+        "b": "example_my_bot",
+        "w": 11,
+        "l": 4,
+        "d": 1
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_a",
+        "w": 9,
+        "l": 6,
+        "d": 1
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_b",
+        "w": 5,
+        "l": 8,
+        "d": 3
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_c",
+        "w": 11,
+        "l": 3,
+        "d": 2
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_d",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_e",
+        "w": 9,
+        "l": 3,
+        "d": 4
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_f",
+        "w": 6,
+        "l": 7,
+        "d": 3
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t1_g",
+        "w": 8,
+        "l": 1,
+        "d": 7
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_a",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_b",
+        "w": 11,
+        "l": 4,
+        "d": 1
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_d",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_e",
+        "w": 13,
+        "l": 2,
+        "d": 1
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_f",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t2_g",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t3_a",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "pro_tactician",
+        "b": "example_my_bot",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t1_b",
+        "w": 9,
+        "l": 6,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t1_c",
+        "w": 7,
+        "l": 8,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t1_d",
+        "w": 10,
+        "l": 4,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t1_e",
+        "w": 6,
+        "l": 8,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t1_f",
+        "w": 9,
+        "l": 6,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t1_g",
+        "w": 8,
+        "l": 4,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_a",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_b",
+        "w": 10,
+        "l": 5,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_c",
+        "w": 13,
+        "l": 0,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_d",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_e",
+        "w": 9,
+        "l": 2,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_f",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t2_g",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t3_a",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "llm_v1_t3_c",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_a",
+        "b": "example_my_bot",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t1_c",
+        "w": 8,
+        "l": 7,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t1_d",
+        "w": 10,
+        "l": 5,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t1_e",
+        "w": 8,
+        "l": 8,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t1_f",
+        "w": 3,
+        "l": 13,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t1_g",
+        "w": 9,
+        "l": 4,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_a",
+        "w": 13,
+        "l": 2,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_b",
+        "w": 11,
+        "l": 3,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_c",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_d",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_e",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_f",
+        "w": 13,
+        "l": 2,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t2_g",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t3_a",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "llm_v1_t3_c",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_b",
+        "b": "example_my_bot",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t1_d",
+        "w": 3,
+        "l": 1,
+        "d": 12
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t1_e",
+        "w": 7,
+        "l": 6,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t1_f",
+        "w": 3,
+        "l": 1,
+        "d": 12
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t1_g",
+        "w": 6,
+        "l": 5,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_a",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_b",
+        "w": 3,
+        "l": 1,
+        "d": 12
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_c",
+        "w": 9,
+        "l": 3,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_d",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_e",
+        "w": 4,
+        "l": 0,
+        "d": 12
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_f",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t2_g",
+        "w": 6,
+        "l": 0,
+        "d": 10
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t3_a",
+        "w": 5,
+        "l": 0,
+        "d": 11
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t3_b",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_c",
+        "b": "example_my_bot",
+        "w": 1,
+        "l": 0,
+        "d": 15
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t1_e",
+        "w": 7,
+        "l": 6,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t1_f",
+        "w": 3,
+        "l": 2,
+        "d": 11
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t1_g",
+        "w": 3,
+        "l": 5,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_a",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_b",
+        "w": 7,
+        "l": 0,
+        "d": 9
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_c",
+        "w": 9,
+        "l": 2,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_d",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_e",
+        "w": 5,
+        "l": 1,
+        "d": 10
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_f",
+        "w": 12,
+        "l": 3,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t2_g",
+        "w": 9,
+        "l": 0,
+        "d": 7
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t3_a",
+        "w": 8,
+        "l": 0,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "llm_v1_t3_c",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_d",
+        "b": "example_my_bot",
+        "w": 4,
+        "l": 1,
+        "d": 11
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t1_f",
+        "w": 2,
+        "l": 7,
+        "d": 7
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t1_g",
+        "w": 6,
+        "l": 6,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_a",
+        "w": 12,
+        "l": 2,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_b",
+        "w": 10,
+        "l": 5,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_c",
+        "w": 11,
+        "l": 4,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_d",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_e",
+        "w": 12,
+        "l": 1,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_f",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t2_g",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t3_a",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t3_b",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_e",
+        "b": "example_my_bot",
+        "w": 10,
+        "l": 0,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t1_g",
+        "w": 7,
+        "l": 4,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_a",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_b",
+        "w": 7,
+        "l": 0,
+        "d": 9
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_c",
+        "w": 9,
+        "l": 0,
+        "d": 7
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_d",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_e",
+        "w": 5,
+        "l": 0,
+        "d": 11
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_f",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t2_g",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t3_a",
+        "w": 5,
+        "l": 0,
+        "d": 11
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t1_f",
+        "b": "example_my_bot",
+        "w": 6,
+        "l": 0,
+        "d": 10
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_a",
+        "w": 10,
+        "l": 0,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_b",
+        "w": 4,
+        "l": 3,
+        "d": 9
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_c",
+        "w": 7,
+        "l": 0,
+        "d": 9
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_d",
+        "w": 8,
+        "l": 2,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_e",
+        "w": 10,
+        "l": 0,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_f",
+        "w": 12,
+        "l": 0,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t2_g",
+        "w": 11,
+        "l": 0,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t3_a",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t3_b",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "llm_v1_t3_c",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t1_g",
+        "b": "example_my_bot",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t2_b",
+        "w": 3,
+        "l": 12,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t2_c",
+        "w": 3,
+        "l": 10,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t2_d",
+        "w": 9,
+        "l": 3,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t2_e",
+        "w": 8,
+        "l": 0,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t2_f",
+        "w": 7,
+        "l": 6,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t2_g",
+        "w": 9,
+        "l": 5,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t3_a",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t3_b",
+        "w": 13,
+        "l": 1,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "llm_v1_t3_c",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_a",
+        "b": "example_my_bot",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t2_c",
+        "w": 12,
+        "l": 2,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t2_d",
+        "w": 11,
+        "l": 3,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t2_e",
+        "w": 8,
+        "l": 0,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t2_f",
+        "w": 10,
+        "l": 4,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t2_g",
+        "w": 7,
+        "l": 3,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t3_a",
+        "w": 8,
+        "l": 0,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t3_b",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t2_b",
+        "b": "example_my_bot",
+        "w": 7,
+        "l": 0,
+        "d": 9
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t2_d",
+        "w": 11,
+        "l": 3,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t2_e",
+        "w": 6,
+        "l": 2,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t2_f",
+        "w": 8,
+        "l": 6,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t2_g",
+        "w": 12,
+        "l": 2,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t3_a",
+        "w": 10,
+        "l": 1,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t3_b",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "llm_v1_t3_c",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_c",
+        "b": "example_my_bot",
+        "w": 10,
+        "l": 3,
+        "d": 3
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "llm_v1_t2_e",
+        "w": 4,
+        "l": 5,
+        "d": 7
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "llm_v1_t2_f",
+        "w": 7,
+        "l": 8,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "llm_v1_t2_g",
+        "w": 8,
+        "l": 4,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "llm_v1_t3_a",
+        "w": 11,
+        "l": 1,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "llm_v1_t3_b",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "llm_v1_t3_c",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_d",
+        "b": "example_my_bot",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_e",
+        "b": "llm_v1_t2_f",
+        "w": 4,
+        "l": 6,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t2_e",
+        "b": "llm_v1_t2_g",
+        "w": 3,
+        "l": 3,
+        "d": 10
+      },
+      {
+        "a": "llm_v1_t2_e",
+        "b": "llm_v1_t3_a",
+        "w": 5,
+        "l": 1,
+        "d": 10
+      },
+      {
+        "a": "llm_v1_t2_e",
+        "b": "llm_v1_t3_b",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_e",
+        "b": "llm_v1_t3_c",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_e",
+        "b": "example_my_bot",
+        "w": 3,
+        "l": 0,
+        "d": 13
+      },
+      {
+        "a": "llm_v1_t2_f",
+        "b": "llm_v1_t2_g",
+        "w": 5,
+        "l": 6,
+        "d": 5
+      },
+      {
+        "a": "llm_v1_t2_f",
+        "b": "llm_v1_t3_a",
+        "w": 8,
+        "l": 2,
+        "d": 6
+      },
+      {
+        "a": "llm_v1_t2_f",
+        "b": "llm_v1_t3_b",
+        "w": 13,
+        "l": 2,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_f",
+        "b": "llm_v1_t3_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v1_t2_f",
+        "b": "example_my_bot",
+        "w": 4,
+        "l": 3,
+        "d": 9
+      },
+      {
+        "a": "llm_v1_t2_g",
+        "b": "llm_v1_t3_a",
+        "w": 8,
+        "l": 0,
+        "d": 8
+      },
+      {
+        "a": "llm_v1_t2_g",
+        "b": "llm_v1_t3_b",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_g",
+        "b": "llm_v1_t3_c",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "llm_v1_t2_g",
+        "b": "example_my_bot",
+        "w": 5,
+        "l": 7,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t3_a",
+        "b": "llm_v1_t3_b",
+        "w": 9,
+        "l": 3,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t3_a",
+        "b": "llm_v1_t3_c",
+        "w": 11,
+        "l": 3,
+        "d": 2
+      },
+      {
+        "a": "llm_v1_t3_a",
+        "b": "example_my_bot",
+        "w": 2,
+        "l": 7,
+        "d": 7
+      },
+      {
+        "a": "llm_v1_t3_b",
+        "b": "llm_v1_t3_c",
+        "w": 4,
+        "l": 1,
+        "d": 11
+      },
+      {
+        "a": "llm_v1_t3_b",
+        "b": "example_my_bot",
+        "w": 0,
+        "l": 12,
+        "d": 4
+      },
+      {
+        "a": "llm_v1_t3_c",
+        "b": "example_my_bot",
+        "w": 1,
+        "l": 15,
+        "d": 0
+      }
+    ]
+  },
+  "v2": {
+    "engine": "v2",
+    "version": "1.1.0",
+    "revision": "a1dedc72561907d2fce09e1832286afd4afe8089",
+    "games": 1248,
+    "seed": 560001,
+    "seedsPerWorld": 8,
+    "worlds": [
+      "standard"
+    ],
+    "fit": {
+      "meanElo": 1500,
+      "halfPointsPerPairSide": 0.5
+    },
+    "standings": [
+      {
+        "id": "v2_fast",
+        "runId": "sotaaaaa-inertia",
+        "name": "SOTAAAAA · Inertia",
+        "nameZh": "SOTAAAAA · 惯性",
+        "author": "ASleepyTree",
+        "file": "bots/champions/bot_v2_fast.js",
+        "elo": 1897.4,
+        "w": 171,
+        "l": 9,
+        "d": 12
+      },
+      {
+        "id": "llm_v2_t1_d",
+        "runId": "inertia-advanced-4",
+        "name": "Claude Opus 5.5 · Inertia",
+        "nameZh": "Claude Opus 5.5 · 惯性",
+        "author": "Claude Opus 5.5",
+        "file": "bots/llm_v2/llm_v2_t1_d.js",
+        "elo": 1710.6,
+        "w": 136,
+        "l": 36,
+        "d": 20
+      },
+      {
+        "id": "llm_v2_t1_b",
+        "runId": "inertia-advanced-2",
+        "name": "V2 Apex Predator",
+        "nameZh": "V2 顶级猎手",
+        "author": "Gemini 4 Argon",
+        "file": "bots/llm_v2/llm_v2_t1_b.js",
+        "elo": 1661.6,
+        "w": 120,
+        "l": 41,
+        "d": 31
+      },
+      {
+        "id": "llm_v2_t1_a",
+        "runId": "inertia-advanced-1",
+        "name": "Inertia Forecast",
+        "nameZh": "惯性预判",
+        "author": "GPT-6.2 Astra",
+        "file": "bots/llm_v2/llm_v2_t1_a.js",
+        "elo": 1641.6,
+        "w": 106,
+        "l": 36,
+        "d": 50
+      },
+      {
+        "id": "llm_v2_t1_c",
+        "runId": "inertia-advanced-3",
+        "name": "V2 Vector",
+        "nameZh": "V2 向量",
+        "author": "GPT-6.2 Sol",
+        "file": "bots/llm_v2/llm_v2_t1_c.js",
+        "elo": 1594.9,
+        "w": 102,
+        "l": 54,
+        "d": 36
+      },
+      {
+        "id": "llm_v2_t1_e",
+        "runId": "inertia-advanced-5",
+        "name": "Gemini 4 Carbon · Inertia",
+        "nameZh": "Gemini 4 Carbon · 惯性",
+        "author": "Gemini 4 Carbon",
+        "file": "bots/llm_v2/llm_v2_t1_e.js",
+        "elo": 1518.2,
+        "w": 91,
+        "l": 81,
+        "d": 20
+      },
+      {
+        "id": "llm_v2_t2_b",
+        "runId": "inertia-intermediate-2",
+        "name": "Doubao Seed 2.1 Lite · Inertia",
+        "nameZh": "豆包 Seed 2.1 Lite · 惯性",
+        "author": "Doubao Seed 2.1 Lite",
+        "file": "bots/llm_v2/llm_v2_t2_b.js",
+        "elo": 1468.7,
+        "w": 55,
+        "l": 70,
+        "d": 67
+      },
+      {
+        "id": "llm_v2_t1_f",
+        "runId": "inertia-advanced-6",
+        "name": "Claude Sonnet 5.5 · Inertia",
+        "nameZh": "Claude Sonnet 5.5 · 惯性",
+        "author": "Claude Sonnet 5.5",
+        "file": "bots/llm_v2/llm_v2_t1_f.js",
+        "elo": 1450.8,
+        "w": 47,
+        "l": 71,
+        "d": 74
+      },
+      {
+        "id": "llm_v2_t2_a",
+        "runId": "inertia-intermediate-1",
+        "name": "DeepSeek V4.1 Flash · Arena",
+        "nameZh": "DeepSeek V4.1 Flash · 竞技场",
+        "author": "DeepSeek V4.1 Flash",
+        "file": "bots/llm_v2/llm_v2_t2_a.js",
+        "elo": 1434.8,
+        "w": 57,
+        "l": 89,
+        "d": 46
+      },
+      {
+        "id": "example_my_bot",
+        "runId": "example_my_bot",
+        "name": "Example Starter Bot",
+        "nameZh": "示例策略",
+        "file": "bots/example_my_bot.js",
+        "elo": 1358.3,
+        "w": 27,
+        "l": 96,
+        "d": 69
+      },
+      {
+        "id": "llm_v2_t2_e",
+        "runId": "inertia-intermediate-5",
+        "name": "GPT-6 Luna · Inertia",
+        "nameZh": "GPT-6 Luna · 惯性",
+        "author": "GPT-6 Luna",
+        "file": "bots/llm_v2/llm_v2_t2_e.js",
+        "elo": 1338.7,
+        "w": 32,
+        "l": 110,
+        "d": 50
+      },
+      {
+        "id": "llm_v2_t2_c",
+        "runId": "inertia-intermediate-3",
+        "name": "ApexInertia",
+        "nameZh": "惯性巅峰",
+        "author": "Gemini 3.8 Flash",
+        "file": "bots/llm_v2/llm_v2_t2_c.js",
+        "elo": 1304.7,
+        "w": 27,
+        "l": 120,
+        "d": 45
+      },
+      {
+        "id": "llm_v2_t2_d",
+        "runId": "inertia-intermediate-4",
+        "name": "DeepSeek V4.1 Flash · Inertia",
+        "nameZh": "DeepSeek V4.1 Flash · 惯性",
+        "author": "DeepSeek V4.1 Flash",
+        "file": "bots/llm_v2/llm_v2_t2_d.js",
+        "elo": 1119.7,
+        "w": 5,
+        "l": 163,
+        "d": 24
+      }
+    ],
+    "matchups": [
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t1_a",
+        "w": 12,
+        "l": 3,
+        "d": 1
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t1_b",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t1_c",
+        "w": 14,
+        "l": 2,
+        "d": 0
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t1_d",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t1_e",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t1_f",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t2_a",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t2_b",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t2_c",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t2_d",
+        "w": 14,
+        "l": 1,
+        "d": 1
+      },
+      {
+        "a": "v2_fast",
+        "b": "llm_v2_t2_e",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "v2_fast",
+        "b": "example_my_bot",
+        "w": 12,
+        "l": 0,
+        "d": 4
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t1_b",
+        "w": 10,
+        "l": 2,
+        "d": 4
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t1_c",
+        "w": 9,
+        "l": 2,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t1_d",
+        "w": 6,
+        "l": 8,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t1_e",
+        "w": 11,
+        "l": 4,
+        "d": 1
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t1_f",
+        "w": 3,
+        "l": 2,
+        "d": 11
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t2_a",
+        "w": 12,
+        "l": 1,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t2_b",
+        "w": 10,
+        "l": 3,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t2_c",
+        "w": 13,
+        "l": 0,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t2_d",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "llm_v2_t2_e",
+        "w": 10,
+        "l": 0,
+        "d": 6
+      },
+      {
+        "a": "llm_v2_t1_a",
+        "b": "example_my_bot",
+        "w": 5,
+        "l": 2,
+        "d": 9
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t1_c",
+        "w": 10,
+        "l": 4,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t1_d",
+        "w": 6,
+        "l": 9,
+        "d": 1
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t1_e",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t1_f",
+        "w": 10,
+        "l": 1,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t2_a",
+        "w": 11,
+        "l": 1,
+        "d": 4
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t2_b",
+        "w": 11,
+        "l": 0,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t2_c",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t2_d",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "llm_v2_t2_e",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_b",
+        "b": "example_my_bot",
+        "w": 10,
+        "l": 0,
+        "d": 6
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t1_d",
+        "w": 5,
+        "l": 8,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t1_e",
+        "w": 12,
+        "l": 2,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t1_f",
+        "w": 13,
+        "l": 1,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t2_a",
+        "w": 9,
+        "l": 2,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t2_b",
+        "w": 5,
+        "l": 2,
+        "d": 9
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t2_c",
+        "w": 6,
+        "l": 4,
+        "d": 6
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t2_d",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "llm_v2_t2_e",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_c",
+        "b": "example_my_bot",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t1_e",
+        "w": 9,
+        "l": 4,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t1_f",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t2_a",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t2_b",
+        "w": 13,
+        "l": 0,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t2_c",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t2_d",
+        "w": 16,
+        "l": 0,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "llm_v2_t2_e",
+        "w": 15,
+        "l": 0,
+        "d": 1
+      },
+      {
+        "a": "llm_v2_t1_d",
+        "b": "example_my_bot",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "llm_v2_t1_f",
+        "w": 10,
+        "l": 4,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "llm_v2_t2_a",
+        "w": 9,
+        "l": 6,
+        "d": 1
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "llm_v2_t2_b",
+        "w": 8,
+        "l": 3,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "llm_v2_t2_c",
+        "w": 10,
+        "l": 2,
+        "d": 4
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "llm_v2_t2_d",
+        "w": 13,
+        "l": 1,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "llm_v2_t2_e",
+        "w": 13,
+        "l": 3,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_e",
+        "b": "example_my_bot",
+        "w": 15,
+        "l": 1,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t1_f",
+        "b": "llm_v2_t2_a",
+        "w": 6,
+        "l": 2,
+        "d": 8
+      },
+      {
+        "a": "llm_v2_t1_f",
+        "b": "llm_v2_t2_b",
+        "w": 3,
+        "l": 3,
+        "d": 10
+      },
+      {
+        "a": "llm_v2_t1_f",
+        "b": "llm_v2_t2_c",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t1_f",
+        "b": "llm_v2_t2_d",
+        "w": 12,
+        "l": 0,
+        "d": 4
+      },
+      {
+        "a": "llm_v2_t1_f",
+        "b": "llm_v2_t2_e",
+        "w": 3,
+        "l": 1,
+        "d": 12
+      },
+      {
+        "a": "llm_v2_t1_f",
+        "b": "example_my_bot",
+        "w": 1,
+        "l": 0,
+        "d": 15
+      },
+      {
+        "a": "llm_v2_t2_a",
+        "b": "llm_v2_t2_b",
+        "w": 3,
+        "l": 4,
+        "d": 9
+      },
+      {
+        "a": "llm_v2_t2_a",
+        "b": "llm_v2_t2_c",
+        "w": 10,
+        "l": 0,
+        "d": 6
+      },
+      {
+        "a": "llm_v2_t2_a",
+        "b": "llm_v2_t2_d",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t2_a",
+        "b": "llm_v2_t2_e",
+        "w": 8,
+        "l": 5,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t2_a",
+        "b": "example_my_bot",
+        "w": 10,
+        "l": 3,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t2_b",
+        "b": "llm_v2_t2_c",
+        "w": 9,
+        "l": 0,
+        "d": 7
+      },
+      {
+        "a": "llm_v2_t2_b",
+        "b": "llm_v2_t2_d",
+        "w": 14,
+        "l": 0,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t2_b",
+        "b": "llm_v2_t2_e",
+        "w": 9,
+        "l": 2,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t2_b",
+        "b": "example_my_bot",
+        "w": 8,
+        "l": 1,
+        "d": 7
+      },
+      {
+        "a": "llm_v2_t2_c",
+        "b": "llm_v2_t2_d",
+        "w": 9,
+        "l": 2,
+        "d": 5
+      },
+      {
+        "a": "llm_v2_t2_c",
+        "b": "llm_v2_t2_e",
+        "w": 7,
+        "l": 7,
+        "d": 2
+      },
+      {
+        "a": "llm_v2_t2_c",
+        "b": "example_my_bot",
+        "w": 5,
+        "l": 4,
+        "d": 7
+      },
+      {
+        "a": "llm_v2_t2_d",
+        "b": "llm_v2_t2_e",
+        "w": 0,
+        "l": 13,
+        "d": 3
+      },
+      {
+        "a": "llm_v2_t2_d",
+        "b": "example_my_bot",
+        "w": 1,
+        "l": 15,
+        "d": 0
+      },
+      {
+        "a": "llm_v2_t2_e",
+        "b": "example_my_bot",
+        "w": 0,
+        "l": 0,
+        "d": 16
+      }
+    ]
+  },
+  "ood": {
+    "engine": "ood",
+    "version": "1.1.0",
+    "revision": "a1dedc72561907d2fce09e1832286afd4afe8089",
+    "games": 1620,
+    "seed": 560001,
+    "seedsPerWorld": 2,
+    "worlds": [
+      "OOD_ICE_FAST",
+      "OOD_HEAVY_BOUNCE",
+      "OOD_RICOCHET_TURBO",
+      "OOD_RECOIL_POWERUPS",
+      "OOD_LETHAL_WALL",
+      "OOD_BOUNCE_WALL",
+      "OOD_XLAND_ZONES",
+      "MOCK_SNIPER_ULTRA",
+      "MOCK_SUPER_ICE_RECOIL",
+      "MOCK_BULLET_HELL_TIGHT",
+      "MOCK_SPONGE_WALL",
+      "MOCK_PHASE_GHOST",
+      "MOCK_HOMING_WIND",
+      "MOCK_GRAVITY_HP3_CURVE",
+      "MOCK_REVERSE_CRAB_BIG",
+      "V2_FOG_PORTAL_ROCKET",
+      "V2_TURBO_RICOCHET_MUD",
+      "V2_PINBALL_POWERUP_WAR",
+      "V2_GHOST_BANANA_GALE",
+      "V2_SPONGE_HOMING_JUGGER",
+      "V2_SLOTH_TURRET_LETHAL",
+      "V2_FOG_SNIPER_DRAG",
+      "V2_CRAB_GRAVITY_HELL",
+      "EXTREME_GUST_OSCILLATOR",
+      "EXTREME_SPLITTER_RICOCHET",
+      "EXTREME_VORTEX_ORBIT",
+      "EXTREME_PULSE_SURGE"
+    ],
+    "fit": {
+      "meanElo": 1500,
+      "halfPointsPerPairSide": 0.5
+    },
+    "standings": [
+      {
+        "id": "ood_clean",
+        "runId": "sotaaaaa-unitank",
+        "name": "SOTAAAAA · UniTank",
+        "nameZh": "SOTAAAAA · 泛化",
+        "author": "ASleepyTree",
+        "file": "bots/champions/bot_ood_clean.js",
+        "elo": 1604.8,
+        "w": 295,
+        "l": 129,
+        "d": 116
+      },
+      {
+        "id": "ut_v46_u1",
+        "runId": "ut_v46_u1",
+        "name": "SysID-V4.6 U1",
+        "nameZh": "SysID-V4.6 U1",
+        "file": "bots/ood_archive/ut_v46_u1.js",
+        "elo": 1575.3,
+        "w": 271,
+        "l": 154,
+        "d": 115
+      },
+      {
+        "id": "ut_v45_u1",
+        "runId": "ut_v45_u1",
+        "name": "SysID-V4.5 U1",
+        "nameZh": "SysID-V4.5 U1",
+        "file": "bots/ood_archive/ut_v45_u1.js",
+        "elo": 1567,
+        "w": 264,
+        "l": 161,
+        "d": 115
+      },
+      {
+        "id": "ut_v43_u3",
+        "runId": "ut_v43_u3",
+        "name": "SysID-V4.3 U3",
+        "nameZh": "SysID-V4.3 U3",
+        "author": "ASleepyTree",
+        "file": "bots/ood_anchors/ut_v43_u3.js",
+        "elo": 1530.5,
+        "w": 238,
+        "l": 197,
+        "d": 105
+      },
+      {
+        "id": "ut_v4_u1",
+        "runId": "ut_v4_u1",
+        "name": "SysID-V4 U1",
+        "nameZh": "SysID-V4 U1",
+        "author": "ASleepyTree",
+        "file": "bots/ood_anchors/ut_v4_u1.js",
+        "elo": 1483.5,
+        "w": 197,
+        "l": 236,
+        "d": 107
+      },
+      {
+        "id": "example_my_bot",
+        "runId": "example_my_bot",
+        "name": "Example Starter Bot",
+        "nameZh": "示例策略",
+        "file": "bots/example_my_bot.js",
+        "elo": 1239,
+        "w": 33,
+        "l": 421,
+        "d": 86
+      }
+    ],
+    "matchups": [
+      {
+        "a": "ood_clean",
+        "b": "ut_v43_u3",
+        "w": 51,
+        "l": 37,
+        "d": 20
+      },
+      {
+        "a": "ood_clean",
+        "b": "ut_v4_u1",
+        "w": 59,
+        "l": 26,
+        "d": 23
+      },
+      {
+        "a": "ood_clean",
+        "b": "ut_v46_u1",
+        "w": 47,
+        "l": 33,
+        "d": 28
+      },
+      {
+        "a": "ood_clean",
+        "b": "ut_v45_u1",
+        "w": 47,
+        "l": 31,
+        "d": 30
+      },
+      {
+        "a": "ood_clean",
+        "b": "example_my_bot",
+        "w": 91,
+        "l": 2,
+        "d": 15
+      },
+      {
+        "a": "ut_v43_u3",
+        "b": "ut_v4_u1",
+        "w": 51,
+        "l": 41,
+        "d": 16
+      },
+      {
+        "a": "ut_v43_u3",
+        "b": "ut_v46_u1",
+        "w": 33,
+        "l": 48,
+        "d": 27
+      },
+      {
+        "a": "ut_v43_u3",
+        "b": "ut_v45_u1",
+        "w": 34,
+        "l": 48,
+        "d": 26
+      },
+      {
+        "a": "ut_v43_u3",
+        "b": "example_my_bot",
+        "w": 83,
+        "l": 9,
+        "d": 16
+      },
+      {
+        "a": "ut_v4_u1",
+        "b": "ut_v46_u1",
+        "w": 25,
+        "l": 59,
+        "d": 24
+      },
+      {
+        "a": "ut_v4_u1",
+        "b": "ut_v45_u1",
+        "w": 22,
+        "l": 62,
+        "d": 24
+      },
+      {
+        "a": "ut_v4_u1",
+        "b": "example_my_bot",
+        "w": 83,
+        "l": 5,
+        "d": 20
+      },
+      {
+        "a": "ut_v46_u1",
+        "b": "ut_v45_u1",
+        "w": 50,
+        "l": 40,
+        "d": 18
+      },
+      {
+        "a": "ut_v46_u1",
+        "b": "example_my_bot",
+        "w": 81,
+        "l": 9,
+        "d": 18
+      },
+      {
+        "a": "ut_v45_u1",
+        "b": "example_my_bot",
+        "w": 83,
+        "l": 8,
+        "d": 17
+      }
+    ]
+  }
+}
