@@ -22,8 +22,8 @@ node serve.mjs
 <th width="47%">经典冠军 · 一打四</th>
 </tr>
 <tr>
-<td><a href="media/classic-4ffa-zh.gif"><img src="media/classic-4ffa-zh.gif" alt="红、绿、蓝、紫四辆坦克在白底迷宫里交火"></a></td>
-<td><a href="media/classic-champion-1v4-zh.gif"><img src="media/classic-champion-1v4-zh.gif" alt="青色坦克闪过炮火，向围攻它的四辆橙色坦克还击"></a></td>
+<td><a href="media/classic-4ffa-zh.webp"><img src="media/classic-4ffa-zh.webp" alt="红、绿、蓝、紫四辆坦克在白底迷宫里交火"></a></td>
+<td><a href="media/classic-champion-1v4-zh.webp"><img src="media/classic-champion-1v4-zh.webp" alt="青色坦克闪过炮火，向围攻它的四辆橙色坦克还击"></a></td>
 </tr>
 </table>
 
@@ -31,7 +31,7 @@ node serve.mjs
 
 这次没墙可躲。看青色坦克能在八辆车的围攻下撑多久。
 
-![八辆坦克从四面围攻开阔场地中的青色冠军](media/classic-champion-1v8-zh.gif)
+![八辆坦克从四面围攻开阔场地中的青色冠军](media/classic-champion-1v8-zh.webp)
 
 ## 策略与榜单
 

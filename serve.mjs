@@ -20,6 +20,7 @@ const MIME = {
   '.svg':  'image/svg+xml',
   '.gif':  'image/gif',
   '.png':  'image/png',
+  '.webp': 'image/webp',
 };
 
 const server = http.createServer(async (req, res) => {
