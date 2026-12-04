@@ -15,13 +15,13 @@
   - `laser`：激光（最多 5 次反弹、瞬发命中）
   - `gatling`：加特林（短时间连发 10 颗小子弹）
   - `frag`：碎裂弹（定时炸开 6 颗弹片）
-- **胜负**：一方被击毁后还有 `1.6s` 宽限期，若另一方也在宽限期内被反弹子弹击中则判平局；单局最长 `45s`。
+- **胜负**：一方被击毁后还有 `1.6s` 宽限期，若另一方也在宽限期内被反弹子弹击中则判平局；引擎默认最长 `45s`，经典单挑评测使用 `40s`。
 
 ---
 
 ## 2. Bot 模块标准模板
 
-新建文件 `bots/my_bot.js`：
+在仓库根目录新建 `my_bot.js`。
 
 ```js
 export default {
@@ -69,22 +69,17 @@ export default {
 
 ---
 
-## 4. 迭代评测工作流（1v1 → 4-FFA → Elo 标定 → 复盘）
+## 4. 评测与投稿
 
-1. 写好 `./my_bot.js`（可先复制 `bots/example_my_bot.js`）。
-2. 先与内置基线跑 20 局多核 CPU 对战（看胜率、自杀率与 `mean / p95 ms/t`）：
-   ```bash
-   node run_arena.mjs --engine v1 --red ./my_bot.js --green pro_tactician --games 20 --workers 4
-   ```
-3. 跑一键锚定循环赛，自动估算你的 **BT-MLE Elo ± 95% CI** 并查看各段位对手拆解：
-   ```bash
-   node run_elo.mjs --engine v1 --bot ./my_bot.js --games 12 --workers 4
-   ```
-4. 想用浏览器 60 FPS 实时观战或复盘某个种子：
-   ```bash
-   node serve.mjs
-   # 打开 http://127.0.0.1:8080/web/index.html 选择引擎、策略与 Seed 即可实时观看或手操人机对战
-   ```
+从示例文件 `bots/example_my_bot.js` 开始，写好自己的 `my_bot.js`。跑经典对局时可以先用 20 局检查策略能否正常运行。
+
+```bash
+node run_arena.mjs --engine v1 --red ./my_bot.js --green sotaaaaa --games 20 --workers 4
+```
+
+正式对比、Elo 估算和 Issue 投稿见 README 中的评测说明。 [投稿与评测标准](README.md#挑战-sotaaaaa提交你的策略)
+
+本地试玩和回放共用同一入口。运行 `node serve.mjs`，等服务启动后再将 `http://127.0.0.1:8080/` 复制到浏览器地址栏。
 
 ---
 

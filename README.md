@@ -35,7 +35,7 @@ node serve.mjs
 
 ## 策略与榜单
 
-- **自研策略**包括SOTAAAAA（经典）、SOTAAAAA · 惯性和 SOTAAAAA · 泛化。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
+- **自研策略**包括 SOTAAAAA（经典）、SOTAAAAA · 惯性和 SOTAAAAA · 泛化。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
 - **AlphaTank** 用强化学习选动作。首屏那场四车混战里，它和搜索冠军同场较量。
 - **Gemini 4 Hydrogen 的反弹与避弹策略**用几何规则找反弹射线，并预测来弹。还有一组由大模型编写的对手，可以从入门打到高手。
 
@@ -55,19 +55,19 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 | 2 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 2079.1 |
 | 3 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1969.3 |
 | 4 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1954.7 |
-| 5 | [Gemini 4 Hydrogen](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1948.1 |
+| 5 | [Gemini 4 Hydrogen · 经典参赛](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1948.1 |
 | 6 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1880.0 |
-| 7 | [Gemini 4 Hydrogen](bots/baselines/pro_tactician.js) | `pro_tactician` | 1868.9 |
+| 7 | [Gemini 4 Hydrogen · 反弹与避弹](bots/baselines/pro_tactician.js) | `pro_tactician` | 1868.9 |
 | 8 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1848.7 |
 | 9 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1739.6 |
-| 10 | [DeepSeek V4.1 Flash](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1722.0 |
+| 10 | [DeepSeek V4.1 Flash · 推理版](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1722.0 |
 | 11 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1709.3 |
 | 12 | [豆包 Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1502.4 |
 | 13 | [通义千问 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1456.4 |
 | 14 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1450.8 |
 | 15 | [智谱 GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1445.2 |
 | 16 | [豆包 Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1412.5 |
-| 17 | [DeepSeek V4.1 Flash](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1269.9 |
+| 17 | [DeepSeek V4.1 Flash · 直出版](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1269.9 |
 | 18 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1159.1 |
 | 19 | [豆包 Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 970.6 |
 
@@ -98,7 +98,7 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 ## 挑战 SOTAAAAA，提交你的策略
 
-选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。欢迎提交任何成绩。 [开 Issue 提交策略](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)
+选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。欢迎提交任何成绩。已有仓库访问权限的读者可以通过 Issue 投稿。 [开 Issue 提交策略](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)
 
 | 引擎 | SOTAAAAA 运行 ID | 建议对局 |
 | --- | --- | --- |
