@@ -179,6 +179,7 @@ Usage: node run_elo.mjs --engine <v1|v2|ood> --bot <id|path> [--games <perAnchor
 
   console.log(`\n=== ANCHORED ELO REPORT [${args.engine.toUpperCase()}] (${totG} games, ${nWorkers} CPU workers, ${wallSec}s) ===`);
   console.log(`  Candidate : ${args.bot}`);
+  console.log('  Scale     : Provisional. Anchor ratings are from the previous physics version.');
   console.log(`  Est. Elo  : ${fit.elo.toFixed(1)} ± ${fit.ci95.toFixed(1)} (95% CI) | Overall Score: ${(100 * (totW + 0.5 * totD) / totG).toFixed(1)}% | SK: ${(100 * totSk / totG).toFixed(1)}% | Mean: ${(totMs / Math.max(1, totTicks)).toFixed(2)} ms/t`);
   console.log('\n  Anchor Breakdown:');
   for (const r of anchorRows) {

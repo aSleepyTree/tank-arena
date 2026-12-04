@@ -1,16 +1,16 @@
 {
   "name": "tank-trouble-arena",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "MIT",
   "type": "module",
-  "description": "Self-contained pure-CPU Tank Trouble AI Arena (V1 Classic, V2 Inertia, OOD/UniTank 27-world blind physics) with fast search champions & curated LLM bot ladder",
+  "description": "Tank Arena simulator for Classic, Inertia, and 27 UniTank worlds, with local multiplayer and built-in strategies",
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
     "serve": "node serve.mjs",
     "list": "node run_arena.mjs --list",
-    "test": "node test_smoke.mjs",
+    "test": "node test_smoke.mjs && node test_physics.mjs",
     "bench:v1": "node run_arena.mjs --engine v1 --red v1_fast --green llm_v1_t1_a --games 20 --workers 4",
     "bench:v2": "node run_arena.mjs --engine v2 --red v2_fast --green llm_v2_t1_a --games 20 --workers 4",
     "bench:ffa": "node run_arena.mjs --engine v1 --mode ffa --bots llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a --games 12 --workers 4",

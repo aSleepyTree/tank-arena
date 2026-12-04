@@ -14,7 +14,7 @@ node serve.mjs
 
 Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Choose **Challenge a bot** to drive with **WASD** and fire with **Space**, or choose **Local multiplayer** to set up 2–4 tanks on one computer, each controlled by a player or a bot. Open **Controls and key bindings** to change keys or give one player mouse control.
 
-Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone.
+Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone. These replays were recorded on an earlier engine version.
 
 <table>
 <tr>
@@ -35,6 +35,10 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 ## Strategies and Standings
 
+Try [SOTAAAAA for Classic](bots/champions/bot_v1_fast.js), [the Inertia version](bots/champions/bot_v2_fast.js), and [the UniTank version](bots/champions/ood/ood_clean.js). [AlphaTank V6.5](bots/baselines/alphatank_ego.js) offers a reinforcement-learning opponent in Classic.
+
+All three ratings tables record results on earlier physics. Version 1.1.0 fixes muzzle placement, wall corners, and same-tick collisions, and updates the champions’ shot predictors. Compare strategies on the same engine version and seeds.
+
 - **Our strategies** include SOTAAAAA for Classic, SOTAAAAA · Inertia, and SOTAAAAA · UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
 - **Gemini 4 Hydrogen’s ricochet and evasion strategy** uses geometry to find bank shots and predict incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
@@ -48,8 +52,6 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 ### V1 Classic
 
 Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mode.
-
-These standings and the V1 Elo reference ratings come from the engine before the collision fix. Replaying archived matches confirmed that shots through walls could change results. The playable build includes the fix. The Classic standings are awaiting recalculation. [Collision fix](https://github.com/aSleepyTree/tank-trouble-arena/commit/faa0b9d)
 
 | Rank | Strategy / model | Run ID | Elo |
 | ---: | --- | --- | ---: |
@@ -116,6 +118,6 @@ node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --worker
 ```
 
 - **Head-to-head win rate** is wins divided by all games. Also report the **match score**, which counts each draw as half a win. A score above 50% means your strategy led that match.
-- **Elo** uses multiple opponents at fixed reference ratings. The evaluator finds the rating that best explains your results using the Elo expected-score curve and reports a 95% confidence interval. For your rating `R` and an opponent rated `A`, the expected score is `1 / (1 + 10^((A - R) / 400))`. `--games` is per opponent for this command. Compare Elo within the same engine and evaluation setup. The UniTank Elo command uses eight blind test worlds. [Elo evaluator](run_elo.mjs)
+- **Elo** uses multiple opponents at fixed reference ratings. The evaluator finds the rating that best explains your results using the Elo expected-score curve and reports a 95% confidence interval. For your rating `R` and an opponent rated `A`, the expected score is `1 / (1 + 10^((A - R) / 400))`. `--games` is per opponent for this command. The estimates are provisional while the anchors retain their historical ratings. Compare Elo within the same engine version and evaluation setup. The UniTank Elo command uses eight blind test worlds. [Elo evaluator](run_elo.mjs)
 
 [See the bot interface and starter example](BOT_GUIDE.md)
