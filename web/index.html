@@ -75,7 +75,7 @@
       <canvas id="arena" width="648" height="432"></canvas>
     </div>
     <div class="hint">Tip: Select <b>Human (WASD + Space)</b> as Red or Green to play directly against any AI bot!</div>
-    <div class="hint"><a href="/">Arena home</a> · <a href="/web/champion-replay.html">Watch GT-V31C take on 4 or 8 bots</a></div>
+    <div class="hint"><a href="../">Arena home</a> · <a id="replay-link" href="./champion-replay.html">Watch GT-V31C take on 4 or 8 bots</a></div>
   </div>
 
 <script type="module">
@@ -139,6 +139,9 @@ async function loadBot(id) {
 }
 
 const engineSel = document.getElementById('engineSel');
+if (!location.pathname.endsWith('/web/index.html')) {
+  document.getElementById('replay-link').href = './web/champion-replay.html';
+}
 const worldWrap = document.getElementById('worldWrap');
 const worldSel = document.getElementById('worldSel');
 const redSel = document.getElementById('redSel');

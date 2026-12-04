@@ -1,6 +1,6 @@
 # Tank Trouble AI Arena · AI 坦克竞技场
 
-[English](README_EN.md) · **简体中文**
+**[在线试玩 ↗](https://asleepytree.github.io/tank-trouble/)** · [English](README_EN.md)
 
 四辆坦克在白底迷宫里各自为战。另一边，冠军 GT‑V31C 一个人顶着四辆坦克的交叉火力。
 
@@ -15,7 +15,7 @@
 </tr>
 </table>
 
-[亲自上场](#本地试玩) · [看一打八](#一打八)
+[亲自上场](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=v1_fast) · [看一打八](#一打八)
 
 ## 一打八
 

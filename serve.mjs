@@ -28,7 +28,7 @@ const server = http.createServer(async (req, res) => {
     const params = new URLSearchParams(query);
     const liveMatch = ['engine', 'world', 'red', 'green', 'seed'].some(key => params.has(key));
     const relPath = rawPath === '/'
-      ? (liveMatch ? 'web/index.html' : 'web/home.html')
+      ? (liveMatch ? 'web/index.html' : 'index.html')
       : rawPath.replace(/^\/+/, '');
     const absPath = resolve(ROOT, relPath);
     if (!absPath.startsWith(ROOT + sep)) {
