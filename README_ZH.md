@@ -34,7 +34,7 @@ node serve.mjs
 | **V2 Inertia** | 坦克带惯性，掉头和刹车都要提前。 |
 | **UniTank** | 27 个异构物理世界，策略得在规则参数隐藏的情况下适应冰面、弹力墙或引力区。 |
 
-内置搜索冠军、规则基线、纯 JS 强化学习基线和 28 个 LLM 策略。用 [策略接口指南](BOT_GUIDE.md) 写自己的 bot，再跑锚定 Elo。
+可以挑战搜索冠军、规则 bot、纯 JS 强化学习 bot 和 28 个由大模型编写的对手。用 [策略接口指南](BOT_GUIDE.md) 写自己的 bot，再估算它的 Elo。
 
 ```bash
 npm test                  # 38 个策略，27 个盲测世界
@@ -80,15 +80,22 @@ npm run elo:example       # 给示例策略估 Elo
 
 *(注：V1 / V2 / OOD 三套榜单为各自引擎独立拟合的 Bradley-Terry MLE 相对分差尺标，不跨引擎直接比较绝对数值。)*
 
-### 2. 精选匿名化 LLM 策略梯队（共 28 份 + 2 个 OOD 搜索锚点）
+### 2. 选个对手
 
-全部 LLM 对手已按标定段位脱敏编号（`tier1` / `tier2` / `tier3`），覆盖连续的 **971 → 2079 Elo** 对手梯度：
+竞技场内置 28 个由大模型编写的 bot。在同一个物理引擎下，可以按 Elo 挑选难度。
 
-- **V1 Tier 1 旗舰档（7 份，`bots/llm_v1/`）**：`llm_v1_t1_a` (`2079`)、`llm_v1_t1_b` (`1969`)、`llm_v1_t1_c` (`1955`, 4-FFA `#1`)、`llm_v1_t1_d` (`1948`)、`llm_v1_t1_e` (`1880`)、`llm_v1_t1_f` (`1849`)、`llm_v1_t1_g` (`1740`)
-- **V1 Tier 2 中坚档（7 份）**：`llm_v1_t2_a` (`1722`)、`llm_v1_t2_b` (`1709`)、`llm_v1_t2_c` (`1502`)、`llm_v1_t2_d` (`1456`)、`llm_v1_t2_e` (`1451`)、`llm_v1_t2_f` (`1445`)、`llm_v1_t2_g` (`1413`)
-- **V1 Tier 3 入门/下限档（3 份）**：`llm_v1_t3_a` (`1270`)、`llm_v1_t3_b` (`1159`)、`llm_v1_t3_c` (`971`)
-- **V2 惯性 LLM 梯队（11 份，`bots/llm_v2/`）**：`llm_v2_t1_a` (`1791`)、`llm_v2_t1_b` (`1735`)、`llm_v2_t1_c` (`1705`)、`llm_v2_t1_d`~`llm_v2_t1_f`（Agent 惯性策略）、`llm_v2_t2_a`~`llm_v2_t2_e` (`1262`~`1400`)
-- **OOD 梯度锚点（2 份，`bots/ood_anchors/`）**：`ut_v43_u3` (`2177`)、`ut_v4_u1` (`2011`)
+| 竞技场 | 难度 | 数量 | 实测 Elo | 可试的策略 ID |
+| --- | --- | ---: | ---: | --- |
+| V1 Classic | 入门 | 3 | 971–1270 | `llm_v1_t3_a` |
+| V1 Classic | 进阶 | 7 | 1413–1722 | `llm_v1_t2_a` |
+| V1 Classic | 高手 | 7 | 1740–2079 | `llm_v1_t1_a` |
+| V2 Inertia | 多种难度 | 11 | 1262–1791（其中 5 个已有评分） | `llm_v2_t1_a` |
+
+想打四车混战可以试 `llm_v1_t1_c`。运行 `node run_arena.mjs --list` 或查看[完整策略清单](bots_manifest.json)，就能找到其余策略的 ID 和评分。
+
+### 3. UniTank 评测对手
+
+在 UniTank 的 V1 盲测世界测试新策略时，可以用 `ut_v43_u3`（2177 Elo）或 `ut_v4_u1`（2011 Elo）作对照。
 
 ---
 
@@ -135,9 +142,9 @@ tank-trouble-arena/
 ├── bots/
 │   ├── champions/           # 三引擎最优主力策略（fast + clean 0-diff）
 │   ├── baselines/           # 纯 JS CPU 神经网络 RL 标杆 (alphatank_ego) + 规则基线 (pro_tactician)
-│   ├── llm_v1/              # 17 份脱敏 V1 梯度 LLM 策略
-│   ├── llm_v2/              # 11 份脱敏 V2 惯性 LLM 策略
-│   ├── ood_anchors/         # OOD 搜索锚点策略
+│   ├── llm_v1/              # 17 个 V1 大模型对手
+│   ├── llm_v2/              # 11 个 V2 大模型对手
+│   ├── ood_anchors/         # UniTank 评测对手
 │   └── example_my_bot.js    # 极简策略开发模板
 ├── web/
 │   └── index.html           # 60 FPS 浏览器实时观战与人机对战页面

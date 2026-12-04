@@ -61,15 +61,22 @@ npm run elo:example       # Estimate Elo for the sample bot
 | `ood_fast` | OOD | **2223.5** (Δ -1.6 vs `#1`) | **1.19~1.47 / 3.75 ms/t** | 0% >16.7ms across 27 blind worlds, 0.5% SK |
 | `ood_clean` | OOD | **2269.5** (0-diff) | **1.50 ms/t** | Bit-identical to frozen `ut_v46_u3` |
 
-## LLM Strategy Ladder (28 LLM Bots + 2 OOD Anchors)
+## Pick an Opponent
 
-All LLM-generated opponent bots are anonymized by calibrated skill tier (`tier1` / `tier2` / `tier3`) so you can benchmark across a continuous **971 → 2079 Elo** gradient:
+The arena includes 28 bots built with language models. Use Elo to choose a difficulty within each engine.
 
-- **V1 Tier 1 — Frontier LLMs (7)** (`bots/llm_v1/`): `llm_v1_t1_a` (`2079`), `llm_v1_t1_b` (`1969`), `llm_v1_t1_c` (`1955`, 4-FFA `#1`), `llm_v1_t1_d` (`1948`), `llm_v1_t1_e` (`1880`), `llm_v1_t1_f` (`1849`), `llm_v1_t1_g` (`1740`)
-- **V1 Tier 2 — Mid-Tier LLMs (7)**: `llm_v1_t2_a` (`1722`), `llm_v1_t2_b` (`1709`), `llm_v1_t2_c` (`1502`), `llm_v1_t2_d` (`1456`), `llm_v1_t2_e` (`1451`), `llm_v1_t2_f` (`1445`), `llm_v1_t2_g` (`1413`)
-- **V1 Tier 3 — Entry / Floor LLMs (3)**: `llm_v1_t3_a` (`1270`), `llm_v1_t3_b` (`1159`), `llm_v1_t3_c` (`971`)
-- **V2 Inertia LLMs (11)** (`bots/llm_v2/`): `llm_v2_t1_a` (`1791`), `llm_v2_t1_b` (`1735`), `llm_v2_t1_c` (`1705`), `llm_v2_t1_d`..`llm_v2_t1_f` (agent-built V2), `llm_v2_t2_a`..`llm_v2_t2_e` (`1262`–`1400`)
-- **OOD Anchors (2)** (`bots/ood_anchors/`): `ut_v43_u3` (`2177`), `ut_v4_u1` (`2011`)
+| Arena | Difficulty | Bots | Rated Elo | Try this bot ID |
+| --- | --- | ---: | ---: | --- |
+| V1 Classic | Starter | 3 | 971–1270 | `llm_v1_t3_a` |
+| V1 Classic | Intermediate | 7 | 1413–1722 | `llm_v1_t2_a` |
+| V1 Classic | Advanced | 7 | 1740–2079 | `llm_v1_t1_a` |
+| V2 Inertia | Mixed | 11 | 1262–1791 (5 rated) | `llm_v2_t1_a` |
+
+Try `llm_v1_t1_c` for four-tank free-for-alls. For the full roster, run `node run_arena.mjs --list` or see [the bot manifest](bots_manifest.json).
+
+### UniTank Benchmark Opponents
+
+Use `ut_v43_u3` (2177 Elo) or `ut_v4_u1` (2011 Elo) as a reference opponent on UniTank’s V1 blind-physics worlds.
 
 ## Bring Your Own Bot
 
