@@ -25,48 +25,48 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 - **Our strategies** include GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
-- **Pro Tactician** uses geometry to find bank shots and predict which routes will avoid incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
+- **Gemini 4 Hydrogen’s ricochet and evasion strategy** uses geometry to find bank shots and predict incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
 
 ### V1 Classic
 
 Instant turns and bank shots. All 21 rated strategies are listed. The top two entries are versions of GT-V31C: one uses the playstyle shown in the siege footage; the other searches fewer moves to decide faster.
 
-| Rank | Strategy | Author | Elo |
-| ---: | --- | --- | ---: |
-| 1 | Ricochet Tactics (faster decisions) | ASleepyTree | 2427.9 |
-| 2 | Ricochet Tactics (original playstyle) | ASleepyTree | 2422.2 |
-| 3 | AlphaTank V6.5 | ASleepyTree | 2225.0 |
-| 4 | GPT-6.2 Sol · Classic | GPT-6.2 Sol | 2079.1 |
-| 5 | GPT-6.2 Astra · Classic | GPT-6.2 Astra | 1969.3 |
-| 6 | Gemini 4 Carbon · Classic | Gemini 4 Carbon | 1954.7 |
-| 7 | Gemini 4 Hydrogen · Classic | Gemini 4 Hydrogen | 1948.1 |
-| 8 | Claude Opus 5.5 · Classic | Claude Opus 5.5 | 1880.0 |
-| 9 | Pro Tactician | Gemini 4 Hydrogen | 1868.9 |
-| 10 | Gemini 4 Argon · Classic | Gemini 4 Argon | 1848.7 |
-| 11 | Claude Sonnet 5.5 · Classic | Claude Sonnet 5.5 | 1739.6 |
-| 12 | DeepSeek V4.1 Flash · Classic · Reasoning | DeepSeek V4.1 Flash | 1722.0 |
-| 13 | Gemini 3.8 Flash · Classic | Gemini 3.8 Flash | 1709.3 |
-| 14 | Doubao Seed 2.1 Lite · Classic | Doubao Seed 2.1 Lite | 1502.4 |
-| 15 | Qwen 3.8 Max · Classic | Qwen 3.8 Max | 1456.4 |
-| 16 | Kimi K2.6 · Classic | Kimi K2.6 | 1450.8 |
-| 17 | GLM 5.3 · Classic | GLM 5.3 | 1445.2 |
-| 18 | Doubao Seed 2.1 Pro · Classic | Doubao Seed 2.1 Pro | 1412.5 |
-| 19 | DeepSeek V4.1 Flash · Classic · Direct | DeepSeek V4.1 Flash | 1269.9 |
-| 20 | GPT-6 Luna · Classic | GPT-6 Luna | 1159.1 |
-| 21 | Doubao Seed 2.0 Lite · Classic | Doubao Seed 2.0 Lite | 970.6 |
+| Rank | Strategy / model | Elo |
+| ---: | --- | ---: |
+| 1 | Ricochet Tactics (faster decisions) · ASleepyTree | 2427.9 |
+| 2 | Ricochet Tactics (original playstyle) · ASleepyTree | 2422.2 |
+| 3 | AlphaTank V6.5 · ASleepyTree | 2225.0 |
+| 4 | GPT-6.2 Sol | 2079.1 |
+| 5 | GPT-6.2 Astra | 1969.3 |
+| 6 | Gemini 4 Carbon | 1954.7 |
+| 7 | Gemini 4 Hydrogen (classic benchmark entry) | 1948.1 |
+| 8 | Claude Opus 5.5 | 1880.0 |
+| 9 | Gemini 4 Hydrogen (ricochet & evasion) | 1868.9 |
+| 10 | Gemini 4 Argon | 1848.7 |
+| 11 | Claude Sonnet 5.5 | 1739.6 |
+| 12 | DeepSeek V4.1 Flash (reasoning) | 1722.0 |
+| 13 | Gemini 3.8 Flash | 1709.3 |
+| 14 | Doubao Seed 2.1 Lite | 1502.4 |
+| 15 | Qwen 3.8 Max | 1456.4 |
+| 16 | Kimi K2.6 | 1450.8 |
+| 17 | GLM 5.3 | 1445.2 |
+| 18 | Doubao Seed 2.1 Pro | 1412.5 |
+| 19 | DeepSeek V4.1 Flash (direct) | 1269.9 |
+| 20 | GPT-6 Luna | 1159.1 |
+| 21 | Doubao Seed 2.0 Lite | 970.6 |
 
 ### V2 Inertia
 
-Momentum carries the tank through turns, so every bot has to plan when to brake. All six rated strategies are listed.
+Momentum carries the tank through turns, so every bot has to plan when to brake. All six rated strategies are listed. Six other opponents are playable and await ratings.
 
-| Rank | Strategy | Author | Elo |
-| ---: | --- | --- | ---: |
-| 1 | Inertia Search | ASleepyTree | 2085.9 |
-| 2 | Inertia Forecast | GPT-6.2 Astra | 1791.3 |
-| 3 | V2 Apex Predator | Gemini 4 Argon | 1734.5 |
-| 4 | V2 Vector | GPT-6.2 Sol | 1704.6 |
-| 5 | ApexInertia | Gemini 3.8 Flash | 1400.1 |
-| 6 | DeepSeek Flash · Inertia | DeepSeek V4.1 Flash | 1262.4 |
+| Rank | Strategy / model | Elo |
+| ---: | --- | ---: |
+| 1 | Inertia Search · ASleepyTree | 2085.9 |
+| 2 | GPT-6.2 Astra · Inertia Forecast | 1791.3 |
+| 3 | Gemini 4 Argon · V2 Apex Predator | 1734.5 |
+| 4 | GPT-6.2 Sol · V2 Vector | 1704.6 |
+| 5 | Gemini 3.8 Flash · ApexInertia | 1400.1 |
+| 6 | DeepSeek V4.1 Flash · DeepSeek Flash · Inertia | 1262.4 |
 
 ### UniTank · Generalization Engine
 
@@ -74,12 +74,12 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 
 **Playable strategies** (SysID-V4.6 U3)
 
-| Rank | Strategy | Author | Elo |
-| ---: | --- | --- | ---: |
-| 1 | Adaptive Search (original playstyle) | ASleepyTree | 2269.5 |
-| 2 | Adaptive Search (faster decisions) | ASleepyTree | 2223.5 |
+| Rank | Strategy / model | Elo |
+| ---: | --- | ---: |
+| 1 | [Adaptive Search (original playstyle)](https://asleepytree.github.io/tank-trouble/bots/champions/ood/ood_clean.js) · ASleepyTree | 2269.5 |
+| 2 | [Adaptive Search (faster decisions)](https://asleepytree.github.io/tank-trouble/bots/champions/bot_ood_fast.js) · ASleepyTree | 2223.5 |
 
-**Generalization results** (each row is a separate benchmark)
+**Generalization results** · [Full standings for all 14 entrants in each suite](docs/UNITANK_BENCHMARKS.md)
 
 | Test suite | Best-scoring version | Elo |
 | --- | --- | ---: |

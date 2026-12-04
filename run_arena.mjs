@@ -126,7 +126,7 @@ Options:
       console.log(`
 === ${title} ===`);
       for (const bot of bots) {
-        const credit = bot.author ? `${bot.name} · ${bot.author}` : bot.name;
+        const credit = bot.author && !bot.name.includes(bot.author) ? `${bot.name} · ${bot.author}` : bot.name;
         console.log(`  ${(bot.alias ?? bot.id).padEnd(24)} | ${credit} | Elo=${bot[rating] ?? '-'} | ${bot.file}`);
       }
     }
