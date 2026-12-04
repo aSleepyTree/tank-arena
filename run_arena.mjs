@@ -115,16 +115,20 @@ Options:
   }
 
   if (args.list) {
-    console.log('=== CHAMPIONS (Optimal Pure-CPU Search Bots) ===');
-    for (const b of MANIFEST.champions) console.log(`  ${b.id.padEnd(14)} | eng=${b.engine.padEnd(3)} | Elo=${String(b.elo).padEnd(6)} | solo=${b.solo_ms}ms/t | ${b.file}`);
-    console.log('\n=== NON-LLM BASELINES (Pure-JS RL & Rule) ===');
-    for (const b of MANIFEST.baselines || []) console.log(`  ${b.id.padEnd(24)} | ${b.tier.padEnd(10)} | V1_Elo=${String(b.v1_elo).padStart(6)} | ${b.file}`);
-    console.log('\n=== CLASSIC OPPONENTS (17 bots) ===');
-    for (const b of MANIFEST.llm_v1) console.log(`  ${b.alias.padEnd(24)} | V1_Elo=${String(b.v1_elo).padStart(6)} | ${b.file}`);
-    console.log('\n=== INERTIA OPPONENTS (11 bots) ===');
-    for (const b of MANIFEST.llm_v2) console.log(`  ${b.alias.padEnd(24)} | V2_Elo=${String(b.v2_elo ?? '-').padStart(6)} | ${b.file}`);
-    console.log('\n=== UNITANK REFERENCE OPPONENTS AND BOT TEMPLATE ===');
-    for (const b of MANIFEST.ood_anchors) console.log(`  ${b.id.padEnd(24)} | anchor   | OOD_Elo=${String(b.ood_v1_elo).padStart(6)} | ${b.file}`);
+    const groups = [
+      ['SEARCH CHAMPIONS', MANIFEST.champions, 'elo'],
+      ['BASELINES', MANIFEST.baselines || [], 'v1_elo'],
+      ['CLASSIC OPPONENTS', MANIFEST.llm_v1, 'v1_elo'],
+      ['INERTIA OPPONENTS', MANIFEST.llm_v2, 'v2_elo'],
+      ['UNITANK REFERENCE OPPONENTS', MANIFEST.ood_anchors, 'ood_v1_elo'],
+    ];
+    for (const [title, bots, rating] of groups) {
+      console.log(`
+=== ${title} ===`);
+      for (const bot of bots) {
+        console.log(`  ${(bot.alias ?? bot.id).padEnd(24)} | ${bot.name} · ${bot.author} | Elo=${bot[rating] ?? '-'} | ${bot.file}`);
+      }
+    }
     console.log(`  ${'example_my_bot'.padEnd(24)} | starter  | template       | bots/example_my_bot.js`);
     console.log('\n=== OOD WORLDS (27 total) ===');
     console.log('  all_presets (7) :', OOD_PRESET_NAMES.join(', '));

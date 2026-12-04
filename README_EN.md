@@ -25,34 +25,37 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 ## Strategies and Standings
 
-- **Search champions** simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
+- **Arena team strategies** include GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
 - **Pro Tactician** uses geometry to find bank shots and predict which routes will avoid incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
 
 ### V1 Classic
 
-| Rank | Strategy | Elo |
-| ---: | --- | ---: |
-| 1 | Classic Search Champion · Fast | 2427.9 |
-| 2 | GT-V31C · Clean | 2422.2 |
-| 3 | AlphaTank | 2225.0 |
+| Rank | Strategy | Author | Elo |
+| ---: | --- | --- | ---: |
+| 1 | GT-V31C · Fast | Tank Trouble AI Arena team | 2427.9 |
+| 2 | GT-V31C · Clean | Tank Trouble AI Arena team | 2422.2 |
+| 3 | AlphaTank V6.5 | Tank Trouble AI Arena team | 2225.0 |
+| 4 | GPT-6.2 Sol · Classic | GPT-6.2 Sol | 2079.1 |
+| 5 | GPT-6.2 Astra · Classic | GPT-6.2 Astra | 1969.3 |
 
 ### V2 Inertia
 
-| Rank | Strategy | Elo |
-| ---: | --- | ---: |
-| 1 | Inertia Search Champion | 2085.9 |
-| 2 | Inertia Advanced 1 | 1791.3 |
-| 3 | Inertia Advanced 2 | 1734.5 |
+| Rank | Strategy | Author | Elo |
+| ---: | --- | --- | ---: |
+| 1 | V2-GT-V5.8A | Tank Trouble AI Arena team | 2085.9 |
+| 2 | Inertia Forecast | GPT-6.2 Astra | 1791.3 |
+| 3 | V2 Apex Predator | Gemini 4 Argon | 1734.5 |
+| 4 | V2 Vector | GPT-6.2 Sol | 1704.6 |
 
 ### UniTank
 
-| Rank | Strategy | Elo |
-| ---: | --- | ---: |
-| 1 | UniTank Search Champion · Clean | 2269.5 |
-| 2 | UniTank Search Champion · Fast | 2223.5 |
+| Rank | Strategy | Author | Elo |
+| ---: | --- | --- | ---: |
+| 1 | SysID-V4.6 U3 · Clean | Tank Trouble AI Arena team | 2269.5 |
+| 2 | SysID-V4.6 U3 · Fast | Tank Trouble AI Arena team | 2223.5 |
 
-These standings use the release ratings for each engine. Use the current runner for fresh UniTank results. [See the full bot roster](bots_manifest.json).
+Each table uses that engine’s release ratings. Model credits come from the original evaluation records. Use the current runner for fresh UniTank results. [See the full bot roster](bots_manifest.json).
 
 ## Submit a Bot
 
