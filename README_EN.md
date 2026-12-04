@@ -23,18 +23,18 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 ## Strategies and Standings
 
-- **Our strategies** include GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
+- **Our strategies** include SOTAAAAA and GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
 - **Gemini 4 Hydrogen’s ricochet and evasion strategy** uses geometry to find bank shots and predict incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
 
 ### V1 Classic
 
-Instant turns and bank shots. All 21 rated strategies are listed. The top two entries are versions of GT-V31C: one uses the playstyle shown in the siege footage; the other searches fewer moves to decide faster.
+Instant turns and bank shots. **SOTAAAAA** is the default opponent and builds on **GT-V31C**, the strategy in the siege footage.
 
 | Rank | Strategy / model | Elo |
 | ---: | --- | ---: |
-| 1 | Ricochet Tactics (faster decisions) · ASleepyTree | 2427.9 |
-| 2 | Ricochet Tactics (original playstyle) · ASleepyTree | 2422.2 |
+| 1 | SOTAAAAA · ASleepyTree | 2427.9 |
+| 2 | GT-V31C · ASleepyTree | 2422.2 |
 | 3 | AlphaTank V6.5 · ASleepyTree | 2225.0 |
 | 4 | GPT-6.2 Sol | 2079.1 |
 | 5 | GPT-6.2 Astra | 1969.3 |
