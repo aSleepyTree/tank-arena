@@ -131,13 +131,18 @@ async function init() {
   let playing = !reducedMotion.matches;
   let clock;
   let position;
+  let drawnIndex;
 
   function frame(now) {
     if (clock === null) clock = now;
     const elapsed = (now - clock) * replay.fps / 1000;
     const period = replay.frames.length + replay.fps;
     const index = (position + elapsed) % period;
-    drawReplay(canvas, replay, Math.min(Math.floor(index), replay.frames.length - 1));
+    const nextIndex = Math.min(Math.floor(index), replay.frames.length - 1);
+    if (drawnIndex !== nextIndex) {
+      drawReplay(canvas, replay, nextIndex);
+      drawnIndex = nextIndex;
+    }
     animation = requestAnimationFrame(frame);
   }
 
@@ -157,6 +162,7 @@ async function init() {
     note.textContent = id === '1v4' ? 'Four pillars · GT-V31C wins' : 'Open arena · 4 of 8 eliminated';
     fullReplay.href = '/web/champion-replay.html?match=' + id;
     drawReplay(canvas, replay, position);
+    drawnIndex = position;
     syncPlayback();
   }
 

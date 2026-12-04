@@ -70,13 +70,18 @@ async function init() {
   let playing = false;
   let lastTime = null;
   let animation;
+  let drawnIndex = -1;
 
   function paint() {
     const index = Math.floor(position);
+    if (drawnIndex === index) return;
+    drawnIndex = index;
     timeline.value = index;
     const elapsed = `${(index / replay.fps).toFixed(1)} s`;
-    clock.value = elapsed;
-    timeline.setAttribute('aria-valuetext', elapsed);
+    if (clock.value !== elapsed) {
+      clock.value = elapsed;
+      timeline.setAttribute('aria-valuetext', elapsed);
+    }
     drawReplay(canvas, replay, index);
   }
 
@@ -101,6 +106,7 @@ async function init() {
   function loadMatch() {
     replay = replays[match.value];
     position = 0;
+    drawnIndex = -1;
     pause();
     timeline.max = replay.frames.length - 1;
     details.textContent = `Seed ${replay.seed} · Squad mean Elo ${Math.round(replay.meanElo)} · Champion won ${replay.wins}/${replay.games} trials in this matchup`;

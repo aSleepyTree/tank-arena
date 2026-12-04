@@ -314,7 +314,7 @@ function loop(ts) {
       stepOne();
       acc -= stepMs;
     }
-    draw();
+    if (guard > 0) draw();
   }
   rafId = requestAnimationFrame(loop);
 }
