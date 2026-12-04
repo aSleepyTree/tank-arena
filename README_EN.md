@@ -39,7 +39,7 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 Try [SOTAAAAA for Classic](bots/champions/bot_v1_fast.js), [the Inertia version](bots/champions/bot_v2_fast.js), and [the UniTank version](bots/champions/ood/ood_clean.js). [AlphaTank V6.5](bots/baselines/alphatank_ego.js) offers a reinforcement-learning opponent in Classic.
 
-These standings use the fixed collision rules in 1.1.0. Each engine has its own round robin, with both spawn sides played on each map. Wins count as one point, draws as half a point, and the mean Elo is 1500 in each engine. Each matchup has 16 games in Classic and Inertia, and 108 across 27 UniTank worlds. Some strategies use randomness or time-limited search, so reruns can vary. [Match records and settings](docs/elo-v1.1.0.json)
+The three tables rank strategies in one-on-one matches in Classic, Inertia, and UniTank. Each engine’s mean Elo is set to 1500. Compare ratings within the same table.
 
 - **Our strategies** include SOTAAAAA for Classic, SOTAAAAA · Inertia, and SOTAAAAA · UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
@@ -130,6 +130,8 @@ node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --worker
 ```
 
 - **Head-to-head win rate** is wins divided by all games. Also report the **match score**, which counts each draw as half a win. A score above 50% means your strategy led that match.
-- **Elo** uses the updated standings as fixed opponent ratings. For a candidate rated `R` and an opponent rated `A`, expected score is `1 / (1 + 10^((A - R) / 400))`. The ladder jointly fits all results with a half-point of smoothing per side and matchup. The submission tool fits only the candidate rating and reports an approximate 95% confidence interval. Set `--games` per opponent to an even number in Classic and Inertia, or a multiple of 54 in UniTank so all 27 worlds are played from both spawn sides. [Elo evaluator](run_elo.mjs)
+- **Elo** uses fixed opponent ratings from the same engine’s standings. For a candidate rated `R` and an opponent rated `A`, expected score is `1 / (1 + 10^((A - R) / 400))`. The ladder jointly fits all results with a half-point of smoothing per side and matchup. The submission tool fits only the candidate rating and reports an approximate 95% confidence interval. Set `--games` per opponent to an even number in Classic and Inertia, or a multiple of 54 in UniTank so all 27 worlds are played from both spawn sides. [Elo evaluator](run_elo.mjs)
+
+The standings use a round robin. Each pair swaps spawn sides on every map. Classic and Inertia play 16 games per pairing, and UniTank plays 108 across 27 worlds. Some strategies use randomness or time-limited search, so reruns can vary. [Match records and settings](docs/elo-v1.1.0.json)
 
 [See the bot interface and starter example](BOT_GUIDE.md)

@@ -37,9 +37,9 @@ Tank 竞技场是一个独立项目，灵感来自 Sublab Games 的迷宫同屏�
 
 ## 策略与榜单
 
-1.1.0 推荐试玩 [经典搜索策略 SOTAAAAA](bots/champions/bot_v1_fast.js)、[惯性版](bots/champions/bot_v2_fast.js)、[UniTank 泛化版](bots/champions/ood/ood_clean.js)。经典模式也可以试 [AlphaTank V6.5](bots/baselines/alphatank_ego.js)，它用强化学习选择动作。
+推荐试玩 [经典搜索策略 SOTAAAAA](bots/champions/bot_v1_fast.js)、[惯性版](bots/champions/bot_v2_fast.js)、[UniTank 泛化版](bots/champions/ood/ood_clean.js)。经典模式也可以试 [AlphaTank V6.5](bots/baselines/alphatank_ego.js)，它用强化学习选择动作。
 
-以下是 1.1.0 碰撞修正后重跑的成绩。三个引擎各自循环对战，同一张地图交换出生方，胜局计 1 分，平局计半分。每个引擎的平均 Elo 定为 1500。经典与惯性每对打 16 局，UniTank 在 27 个世界每对打 108 局。部分策略使用随机数或按时间限制搜索，重复运行可能有浮动。[完整对局战绩和评测参数](docs/elo-v1.1.0.json)
+三张榜分别展示经典、惯性和 UniTank 的一对一排名。每个引擎的平均 Elo 定为 1500，分数在各自的榜单内比较。
 
 - **自研策略**包括 SOTAAAAA（经典）、SOTAAAAA · 惯性和 SOTAAAAA · 泛化。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
 - **AlphaTank** 用强化学习选动作。首屏那场四车混战里，它和搜索冠军同场较量。
@@ -130,6 +130,8 @@ node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --worker
 ```
 
 - **对战胜率**是胜局数除以总局数。也请附上**对战得分率**，每胜一局计 1 分，平一局计半分。得分率高于 50% 表示这组对局占优。
-- **Elo** 用榜单对手的新版分数作锚点。设候选分数为 `R`、对手为 `A`，预期得分是 `1 / (1 + 10^((A - R) / 400))`。榜单用所有对局联合拟合，每对双方各加半分平滑。投稿脚本固定对手分数，只拟合候选分数，并给出近似 95% 置信区间。`--games` 是对每个对手的局数。经典和惯性用偶数，UniTank 用 54 的倍数，每个世界都交换出生方。 [Elo 评测脚本](run_elo.mjs)
+- **Elo** 以同一引擎内的榜单分数作为参考。设候选分数为 `R`、对手为 `A`，预期得分是 `1 / (1 + 10^((A - R) / 400))`。榜单用所有对局联合拟合，每对双方各加半分平滑。投稿脚本固定对手分数，只拟合候选分数，并给出近似 95% 置信区间。`--games` 是对每个对手的局数。经典和惯性用偶数，UniTank 用 54 的倍数，每个世界都交换出生方。 [Elo 评测脚本](run_elo.mjs)
+
+榜单采用循环对战。每对策略在同一张地图上各打一次红方和绿方。经典和惯性每对共打 16 局，UniTank 每对在 27 个世界共打 108 局。部分策略使用随机数或按时间限制搜索，复跑成绩可能有浮动。[完整战绩和评测参数](docs/elo-v1.1.0.json)
 
 [查看策略接口与示例](BOT_GUIDE.md)
