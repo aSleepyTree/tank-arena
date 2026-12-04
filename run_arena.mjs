@@ -126,7 +126,8 @@ Options:
       console.log(`
 === ${title} ===`);
       for (const bot of bots) {
-        console.log(`  ${(bot.alias ?? bot.id).padEnd(24)} | ${bot.name} · ${bot.author} | Elo=${bot[rating] ?? '-'} | ${bot.file}`);
+        const credit = bot.author ? `${bot.name} · ${bot.author}` : bot.name;
+        console.log(`  ${(bot.alias ?? bot.id).padEnd(24)} | ${credit} | Elo=${bot[rating] ?? '-'} | ${bot.file}`);
       }
     }
     console.log(`  ${'example_my_bot'.padEnd(24)} | starter  | template       | bots/example_my_bot.js`);

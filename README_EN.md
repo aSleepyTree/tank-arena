@@ -15,7 +15,7 @@ Four tanks fight it out in the classic white maze. In the next arena, champion G
 </tr>
 </table>
 
-[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=v1_fast&lang=en) · [Watch one vs. eight](#one-vs-eight)
+[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=v1_fast&lang=en)
 
 ## One vs. Eight
 
@@ -25,7 +25,7 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 ## Strategies and Standings
 
-- **Arena team strategies** include GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
+- **Our strategies** include GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
 - **Pro Tactician** uses geometry to find bank shots and predict which routes will avoid incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
 
@@ -33,9 +33,9 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 | Rank | Strategy | Author | Elo |
 | ---: | --- | --- | ---: |
-| 1 | GT-V31C · Fast | Tank Trouble AI Arena team | 2427.9 |
-| 2 | GT-V31C · Clean | Tank Trouble AI Arena team | 2422.2 |
-| 3 | AlphaTank V6.5 | Tank Trouble AI Arena team | 2225.0 |
+| 1 | GT-V31C · Fast |  | 2427.9 |
+| 2 | GT-V31C · Clean |  | 2422.2 |
+| 3 | AlphaTank V6.5 |  | 2225.0 |
 | 4 | GPT-6.2 Sol · Classic | GPT-6.2 Sol | 2079.1 |
 | 5 | GPT-6.2 Astra · Classic | GPT-6.2 Astra | 1969.3 |
 
@@ -43,7 +43,7 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 | Rank | Strategy | Author | Elo |
 | ---: | --- | --- | ---: |
-| 1 | V2-GT-V5.8A | Tank Trouble AI Arena team | 2085.9 |
+| 1 | V2-GT-V5.8A |  | 2085.9 |
 | 2 | Inertia Forecast | GPT-6.2 Astra | 1791.3 |
 | 3 | V2 Apex Predator | Gemini 4 Argon | 1734.5 |
 | 4 | V2 Vector | GPT-6.2 Sol | 1704.6 |
@@ -52,8 +52,8 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 | Rank | Strategy | Author | Elo |
 | ---: | --- | --- | ---: |
-| 1 | SysID-V4.6 U3 · Clean | Tank Trouble AI Arena team | 2269.5 |
-| 2 | SysID-V4.6 U3 · Fast | Tank Trouble AI Arena team | 2223.5 |
+| 1 | SysID-V4.6 U3 · Clean |  | 2269.5 |
+| 2 | SysID-V4.6 U3 · Fast |  | 2223.5 |
 
 Each table uses that engine’s release ratings. Model credits come from the original evaluation records. Use the current runner for fresh UniTank results. [See the full bot roster](bots_manifest.json).
 
