@@ -12,7 +12,7 @@ cd tank-trouble-arena
 node serve.mjs
 ```
 
-[Open the arena](http://127.0.0.1:8080/?lang=en) and choose a replay or click **Challenge a bot**. Drive with **WASD** and fire with **Space**.
+Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Drive with **WASD** and fire with **Space**.
 
 Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone.
 
