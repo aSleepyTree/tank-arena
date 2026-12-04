@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { TankTroubleGame, BOT_HELPERS } from './engines/v1/game.js';
+import { TankTroubleFFAGame } from './engines/v1/game_ffa.js';
+import { stepBulletPhysics } from './engines/v1/physics.js';
 import { TankTroubleV2Game, BOT_HELPERS_V2 } from './engines/v2/game_v2.js';
 import { UniTankGame, UNITANK_HELPERS } from './engines/ood/unitank_game.js';
 import { PRESETS, makeSpec } from './engines/ood/spec.js';
@@ -55,6 +57,25 @@ for (const b of allBots) {
   passed++;
 }
 console.log(`PASS bots smoke: ${passed}/${allBots.length} bots loaded & stepped 20 ticks cleanly!`);
+
+// A glancing shot beside a wall used to start inside the wall's collision area.
+for (const ClassicGame of [TankTroubleGame, TankTroubleFFAGame]) {
+  const game = new ClassicGame({ seed: 100890, enablePowerups: false });
+  const wall = { x1: 72, y1: 72, x2: 72, y2: 288, orientation: 'V' };
+  game.maze.walls = [wall];
+  Object.assign(game.getTank('red'), { x: 56.5, y: 100, angle: -0.986 });
+  game.step({ red: { shoot: true } });
+  assert.equal(game.bullets.length, 1);
+  const bullet = { ...game.bullets[0] };
+  const wallEdge = wall.x1 - game.maze.wallThickness / 2 - bullet.radius;
+  assert.ok(bullet.x < wallEdge, `${ClassicGame.name}: shot starts outside wall`);
+  for (let tick = 0; tick < 5; tick++) {
+    stepBulletPhysics(bullet, 1 / 60, game.maze.walls, game.maze.wallThickness);
+    assert.ok(bullet.x < wallEdge, `${ClassicGame.name}: shot stays on the firing side`);
+  }
+  assert.equal(bullet.bounces, 1, `${ClassicGame.name}: glancing shot reflects`);
+}
+console.log('PASS classic wall reflections in duels and free-for-all.');
 
 // Verify all 27 OOD worlds with ood_fast
 const oodFast = await loadBot('bots/champions/bot_ood_fast.js');
