@@ -25,7 +25,7 @@ const FFA_SLOTS = ['red', 'green', 'blue', 'purple'];
 const DEFAULT_MATCHES = {
   v1: { red: 'v1_fast', green: 'llm_v1_t1_a', ffa: 'llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a' },
   v2: { red: 'v2_fast', green: 'llm_v2_t1_a', ffa: 'llm_v2_t1_a,llm_v2_t1_b,llm_v2_t1_c,llm_v2_t2_c' },
-  ood: { red: 'ood_fast', green: 'ut_v43_u3' },
+  ood: { red: 'ood_clean', green: 'ut_v43_u3' },
 };
 
 function buildBotIndex() {
@@ -123,9 +123,11 @@ Options:
       ['UNITANK REFERENCE OPPONENTS', MANIFEST.ood_anchors, 'ood_v1_elo'],
     ];
     for (const [title, bots, rating] of groups) {
+      const active = bots.filter(bot => !bot.archived);
+      if (!active.length) continue;
       console.log(`
 === ${title} ===`);
-      for (const bot of bots) {
+      for (const bot of active) {
         const credit = bot.author && !bot.name.includes(bot.author) ? `${bot.name} · ${bot.author}` : bot.name;
         console.log(`  ${(bot.alias ?? bot.id).padEnd(24)} | ${credit} | Elo=${bot[rating] ?? '-'} | ${bot.file}`);
       }
