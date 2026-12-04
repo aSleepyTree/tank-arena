@@ -29,31 +29,65 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 ### V1 Classic
 
+Instant turns and bank shots. All 21 rated strategies are listed. The top two entries are versions of GT-V31C: one uses the playstyle shown in the siege footage; the other searches fewer moves to decide faster.
+
 | Rank | Strategy | Author | Elo |
 | ---: | --- | --- | ---: |
-| 1 | GT-V31C · Fast |  | 2427.9 |
-| 2 | GT-V31C · Clean |  | 2422.2 |
+| 1 | Ricochet Tactics (faster decisions) |  | 2427.9 |
+| 2 | Ricochet Tactics (original playstyle) |  | 2422.2 |
 | 3 | AlphaTank V6.5 |  | 2225.0 |
 | 4 | GPT-6.2 Sol · Classic | GPT-6.2 Sol | 2079.1 |
 | 5 | GPT-6.2 Astra · Classic | GPT-6.2 Astra | 1969.3 |
+| 6 | Gemini 4 Carbon · Classic | Gemini 4 Carbon | 1954.7 |
+| 7 | Gemini 4 Hydrogen · Classic | Gemini 4 Hydrogen | 1948.1 |
+| 8 | Claude Opus 5.5 · Classic | Claude Opus 5.5 | 1880.0 |
+| 9 | Pro Tactician | Anonymous model | 1868.9 |
+| 10 | Gemini 4 Argon · Classic | Gemini 4 Argon | 1848.7 |
+| 11 | Claude Sonnet 5.5 · Classic | Claude Sonnet 5.5 | 1739.6 |
+| 12 | DeepSeek V4.1 Flash · Classic · Reasoning | DeepSeek V4.1 Flash | 1722.0 |
+| 13 | Gemini 3.8 Flash · Classic | Gemini 3.8 Flash | 1709.3 |
+| 14 | Doubao Seed 2.1 Lite · Classic | Doubao Seed 2.1 Lite | 1502.4 |
+| 15 | Qwen 3.8 Max · Classic | Qwen 3.8 Max | 1456.4 |
+| 16 | Kimi K2.6 · Classic | Kimi K2.6 | 1450.8 |
+| 17 | GLM 5.3 · Classic | GLM 5.3 | 1445.2 |
+| 18 | Doubao Seed 2.1 Pro · Classic | Doubao Seed 2.1 Pro | 1412.5 |
+| 19 | DeepSeek V4.1 Flash · Classic · Direct | DeepSeek V4.1 Flash | 1269.9 |
+| 20 | GPT-6 Luna · Classic | GPT-6 Luna | 1159.1 |
+| 21 | Doubao Seed 2.0 Lite · Classic | Doubao Seed 2.0 Lite | 970.6 |
 
 ### V2 Inertia
 
+Momentum carries the tank through turns, so every bot has to plan when to brake. All six rated strategies are listed.
+
 | Rank | Strategy | Author | Elo |
 | ---: | --- | --- | ---: |
-| 1 | V2-GT-V5.8A |  | 2085.9 |
+| 1 | Inertia Search |  | 2085.9 |
 | 2 | Inertia Forecast | GPT-6.2 Astra | 1791.3 |
 | 3 | V2 Apex Predator | Gemini 4 Argon | 1734.5 |
 | 4 | V2 Vector | GPT-6.2 Sol | 1704.6 |
+| 5 | ApexInertia | Gemini 3.8 Flash | 1400.1 |
+| 6 | DeepSeek Flash · Inertia | DeepSeek V4.1 Flash | 1262.4 |
 
-### UniTank
+### UniTank · Generalization Engine
+
+The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds: seven presets and the three blind test suites below. [Play UniTank](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=ood_clean&lang=en)
+
+**Playable strategies** (SysID-V4.6 U3)
 
 | Rank | Strategy | Author | Elo |
 | ---: | --- | --- | ---: |
-| 1 | SysID-V4.6 U3 · Clean |  | 2269.5 |
-| 2 | SysID-V4.6 U3 · Fast |  | 2223.5 |
+| 1 | Adaptive Search (original playstyle) |  | 2269.5 |
+| 2 | Adaptive Search (faster decisions) |  | 2223.5 |
 
-Each table uses that engine’s release ratings. Model credits come from the original evaluation records. Use the current runner for fresh UniTank results. [See the full bot roster](bots_manifest.json).
+**Generalization results** (each row is a separate benchmark)
+
+| Test suite | Best-scoring version | Elo |
+| --- | --- | ---: |
+| Eight blind benchmark worlds | SysID-V4.6 U1 | 2300.9 |
+| Eight unseen worlds (zero-shot) | SysID-V4.6 U1 | 2170.8 |
+| Four worlds with more extreme rules | SysID-V4.5 U1 | 2066.9 |
+
+These are historical research results. The browser demo includes two variants of U3. Elo scores are comparable within each engine or test suite. [Full bot roster](bots_manifest.json)
 
 ## Submit a Bot
 
