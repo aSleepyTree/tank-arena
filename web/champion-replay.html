@@ -120,8 +120,8 @@ async function init() {
     timeline.max = replay.frames.length - 1;
     title.textContent = classicFfa ? 'Classic four-tank free-for-all' : 'GT-V31C vs. the squad';
     details.textContent = classicFfa
-      ? `Seed ${replay.seed} · V1 Classic · ${replay.roster.join(' vs. ')}`
-      : `Seed ${replay.seed} · Squad mean Elo ${Math.round(replay.meanElo)} · Champion won ${replay.wins}/${replay.games} trials in this matchup`;
+      ? 'Four tanks fight it out in the classic white maze.'
+      : `One champion faces ${replay.opponents} opponents.`;
     legend.textContent = classicFfa
       ? 'The colors below the maze identify the four bots. Expanding rings mark eliminations.'
       : 'The ring marks GT-V31C. Numbered tanks are the squad. Expanding rings mark eliminations.';
