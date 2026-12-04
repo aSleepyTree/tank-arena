@@ -1,6 +1,6 @@
 # Tank Trouble AI Arena
 
-**[Play in your browser ↗](https://asleepytree.github.io/tank-trouble/?lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
+**[Play in your browser ↗](https://asleepytree.github.io/tank-trouble/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=v1_fast&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
 
 Four tanks fight it out in the classic white maze. In the next arena, champion GT‑V31C faces an entire squad alone.
 
@@ -14,8 +14,6 @@ Four tanks fight it out in the classic white maze. In the next arena, champion G
 <td><a href="media/gt-v31c-1v4.gif"><img src="media/gt-v31c-1v4.gif" alt="The cyan champion dodges incoming fire and shoots back at four orange tanks"></a></td>
 </tr>
 </table>
-
-[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=v1_fast&lang=en)
 
 ## One vs. Eight
 
