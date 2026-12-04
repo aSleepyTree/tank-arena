@@ -24,8 +24,8 @@ const OOD_PRESET_NAMES = [
 const FFA_SLOTS = ['red', 'green', 'blue', 'purple'];
 const DEFAULT_MATCHES = {
   v1: { red: 'v1_fast', green: 'llm_v1_t1_a', ffa: 'llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a' },
-  v2: { red: 'v2_fast', green: 'llm_v2_t1_a', ffa: 'llm_v2_t1_a,llm_v2_t1_b,llm_v2_t1_c,llm_v2_t2_c' },
-  ood: { red: 'ood_clean', green: 'ut_v43_u3' },
+  v2: { red: 'sotaaaaa-inertia', green: 'llm_v2_t1_a', ffa: 'llm_v2_t1_a,llm_v2_t1_b,llm_v2_t1_c,llm_v2_t2_c' },
+  ood: { red: 'sotaaaaa-unitank', green: 'ut_v43_u3' },
 };
 
 function buildBotIndex() {
