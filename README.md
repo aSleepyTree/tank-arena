@@ -33,15 +33,15 @@
 
 | 名次 | 策略 | 作者 | Elo |
 | ---: | --- | --- | ---: |
-| 1 | 反弹与走位（快速决策） |  | 2427.9 |
-| 2 | 反弹与走位（原版打法） |  | 2422.2 |
-| 3 | AlphaTank V6.5 |  | 2225.0 |
+| 1 | 反弹与走位（快速决策） | ASleepyTree | 2427.9 |
+| 2 | 反弹与走位（原版打法） | ASleepyTree | 2422.2 |
+| 3 | AlphaTank V6.5 | ASleepyTree | 2225.0 |
 | 4 | GPT-6.2 Sol · 经典 | GPT-6.2 Sol | 2079.1 |
 | 5 | GPT-6.2 Astra · 经典 | GPT-6.2 Astra | 1969.3 |
 | 6 | Gemini 4 Carbon · 经典 | Gemini 4 Carbon | 1954.7 |
 | 7 | Gemini 4 Hydrogen · 经典 | Gemini 4 Hydrogen | 1948.1 |
 | 8 | Claude Opus 5.5 · 经典 | Claude Opus 5.5 | 1880.0 |
-| 9 | 几何战术家 | 未公开的大模型 | 1868.9 |
+| 9 | 几何战术家 | Gemini 4 Hydrogen | 1868.9 |
 | 10 | Gemini 4 Argon · 经典 | Gemini 4 Argon | 1848.7 |
 | 11 | Claude Sonnet 5.5 · 经典 | Claude Sonnet 5.5 | 1739.6 |
 | 12 | DeepSeek V4.1 Flash · 经典 · 推理版 | DeepSeek V4.1 Flash | 1722.0 |
@@ -61,7 +61,7 @@
 
 | 名次 | 策略 | 作者 | Elo |
 | ---: | --- | --- | ---: |
-| 1 | 惯性走位搜索 |  | 2085.9 |
+| 1 | 惯性走位搜索 | ASleepyTree | 2085.9 |
 | 2 | 惯性预判 | GPT-6.2 Astra | 1791.3 |
 | 3 | V2 顶级猎手 | Gemini 4 Argon | 1734.5 |
 | 4 | V2 向量 | GPT-6.2 Sol | 1704.6 |
@@ -76,8 +76,8 @@
 
 | 名次 | 策略 | 作者 | Elo |
 | ---: | --- | --- | ---: |
-| 1 | 自适应搜索（原版打法） |  | 2269.5 |
-| 2 | 自适应搜索（快速决策） |  | 2223.5 |
+| 1 | 自适应搜索（原版打法） | ASleepyTree | 2269.5 |
+| 2 | 自适应搜索（快速决策） | ASleepyTree | 2223.5 |
 
 **泛化测试记录**（每行是一组独立评测）
 
