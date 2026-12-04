@@ -22,8 +22,8 @@ Four tanks fight it out in the classic white maze. In the next arena, the Classi
 <th width="47%">Classic champion vs. four</th>
 </tr>
 <tr>
-<td><a href="media/classic-4ffa-en.webp"><img src="media/classic-4ffa-en.webp" alt="Red, green, blue, and purple tanks trade shots in the classic white maze"></a></td>
-<td><a href="media/classic-champion-1v4-en.webp"><img src="media/classic-champion-1v4-en.webp" alt="The cyan champion dodges incoming fire and shoots back at four orange tanks"></a></td>
+<td><a href="media/classic-4ffa-en-fixed.webp"><img src="media/classic-4ffa-en-fixed.webp" alt="Red, green, blue, and purple tanks trade shots in the classic white maze"></a></td>
+<td><a href="media/classic-champion-1v4-en-fixed.webp"><img src="media/classic-champion-1v4-en-fixed.webp" alt="The cyan champion dodges incoming fire and shoots back at four orange tanks"></a></td>
 </tr>
 </table>
 
@@ -31,7 +31,7 @@ Four tanks fight it out in the classic white maze. In the next arena, the Classi
 
 There’s nowhere to hide in the open arena. See how long the cyan tank lasts against eight opponents.
 
-![Eight tanks converge on the cyan champion in an open arena](media/classic-champion-1v8-en.webp)
+![Eight tanks converge on the cyan champion in an open arena](media/classic-champion-1v8-en-fixed.webp)
 
 ## Strategies and Standings
 
