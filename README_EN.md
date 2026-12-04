@@ -1,6 +1,18 @@
-# Tank Trouble AI Arena
+# Tank Arena
 
 **[Play in your browser ↗](https://asleepytree.github.io/tank-trouble/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
+
+## Run Locally
+
+Use Node.js 18 or newer to serve the game locally.
+
+```bash
+git clone https://github.com/aSleepyTree/tank-trouble-arena.git
+cd tank-trouble-arena
+node serve.mjs
+```
+
+[Open the arena](http://127.0.0.1:8080/?lang=en) and choose a replay or click **Challenge a bot**. Drive with **WASD** and fire with **Space**.
 
 Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone.
 
@@ -83,17 +95,5 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 ## Submit a Bot
 
 Built a bot that can outmaneuver the champions or find a better bank shot? [Open a strategy submission issue](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20). Include the bot's name, target engine, a short explanation, and a JavaScript code block or source link. Replays and match results are welcome. [See the bot API and starter example](BOT_GUIDE.md).
-
-## Play Locally
-
-Use Node.js 18 or newer.
-
-```bash
-git clone https://github.com/aSleepyTree/tank-trouble-arena.git
-cd tank-trouble-arena
-node serve.mjs
-```
-
-[Open the arena](http://127.0.0.1:8080/?lang=en) and choose a replay or click **Challenge a bot**. Drive with **WASD** and fire with **Space**.
 
 [Build your own bot](BOT_GUIDE.md) · [MIT license](LICENSE)

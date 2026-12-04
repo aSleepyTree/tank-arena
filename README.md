@@ -1,6 +1,18 @@
-# Tank Trouble AI Arena · AI 坦克竞技场
+# Tank 竞技场
 
 **[在线试玩 ↗](https://asleepytree.github.io/tank-trouble/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
+
+## 在自己电脑上运行
+
+用 Node.js 18 或更新版本启动本地网页。
+
+```bash
+git clone https://github.com/aSleepyTree/tank-trouble-arena.git
+cd tank-trouble-arena
+node serve.mjs
+```
+
+[打开竞技场](http://127.0.0.1:8080/)，选一场回放，或者点 **挑战电脑对手**。用 **WASD** 开坦克，**空格**开火。
 
 四辆坦克在白底迷宫里各自为战。另一边，经典冠军一人顶着四辆坦克的交叉火力。
 
@@ -83,17 +95,5 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 ## 提交你的策略
 
 写了一个更会躲弹、走位或反弹射击的 bot？欢迎[开 Issue 提交策略](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)。写上策略名、目标引擎和一两句话的思路，附上 JavaScript 代码块或源码链接。有对局录像或跑分也可以一起发。[查看 bot 接口和示例](BOT_GUIDE.md)
-
-## 本地试玩
-
-用 Node.js 18 或更新版本启动。
-
-```bash
-git clone https://github.com/aSleepyTree/tank-trouble-arena.git
-cd tank-trouble-arena
-node serve.mjs
-```
-
-[打开竞技场](http://127.0.0.1:8080/)，选一场回放，或者点 **Challenge a bot**。用 **WASD** 开坦克，**空格**开火。
 
 [编写自己的 bot](BOT_GUIDE.md) · [MIT 许可](LICENSE)

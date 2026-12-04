@@ -1,4 +1,4 @@
-# Tank Trouble AI 策略开发说明书（可直接喂给大模型写 Bot）
+# Tank 竞技场 · 策略开发指南
 
 把本文件内容直接发给任意大模型，让它生成一个 `my_bot.js`，然后用 `node run_arena.mjs`、`node run_elo.mjs` 即可在 CPU 上运行。浏览器观战页可运行内置 bot，也支持人机对战。
 
