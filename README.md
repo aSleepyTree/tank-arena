@@ -49,6 +49,8 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 瞬间转向，借墙反弹。**SOTAAAAA** 是经典模式的默认对手。
 
+下表和 V1 Elo 的参考分来自修复前的引擎。历史对局已确认贴墙发射的缺陷会改变赛果。当前试玩已修复，经典榜单尚未按修复后的引擎重算。 [碰撞修复](https://github.com/aSleepyTree/tank-trouble-arena/commit/faa0b9d)
+
 | 名次 | 策略 / 模型 | 运行 ID | Elo |
 | ---: | --- | --- | ---: |
 | 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2427.9 |

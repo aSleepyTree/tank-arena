@@ -49,6 +49,8 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mode.
 
+These standings and the V1 Elo reference ratings come from the engine before the collision fix. Replaying archived matches confirmed that shots through walls could change results. The playable build includes the fix. The Classic standings are awaiting recalculation. [Collision fix](https://github.com/aSleepyTree/tank-trouble-arena/commit/faa0b9d)
+
 | Rank | Strategy / model | Run ID | Elo |
 | ---: | --- | --- | ---: |
 | 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2427.9 |
