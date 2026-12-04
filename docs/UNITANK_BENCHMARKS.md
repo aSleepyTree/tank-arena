@@ -14,13 +14,13 @@ Each suite has 14 entrants. Elo is the mean across that suite’s worlds. Refere
 | SysID-V4.3 U3 | [内置对手 / Bundled opponent](../bots/ood_anchors/ut_v43_u3.js) |
 | SysID-V4 U1 | [内置对手 / Bundled opponent](../bots/ood_anchors/ut_v4_u1.js) |
 
-在当前引擎中运行两份 U1 源码的一场新对决。Run a fresh match with both U1 files in the current engine.
+让 SysID-V4.6 U1 和 SysID-V4.5 U1 在冰面地图上对战。 Play SysID-V4.6 U1 against SysID-V4.5 U1 on the ice map.
 
 ```bash
 node run_arena.mjs --engine ood --world OOD_ICE_FAST --red ./bots/ood_archive/ut_v46_u1.js --green ./bots/ood_archive/ut_v45_u1.js --games 2
 ```
 
-下面保留研究阶段的原始榜单，和试玩版评分采用各自的评测配置。The tables below retain the historical research standings and use a different evaluation setup from the browser release.
+以下三组研究评测分别使用基础盲测、未见世界和极端物理场景。 These research benchmarks cover baseline blind worlds, unseen worlds, and extreme physics.
 
 ## 基础盲测 / Baseline Blind Worlds
 
@@ -64,7 +64,7 @@ node run_arena.mjs --engine ood --world OOD_ICE_FAST --red ./bots/ood_archive/ut
 | 13 | PURE-Student-it080 | 盲测 / Blind | 1659.7 |
 | 14 | V1-Champ-Apex-it995 | 参考 / Reference | 1654.7 |
 
-† 该参考对手在迷雾世界中发生运行错误，保留原始评分供核对。This reference bot logged runtime errors in fog worlds. Its recorded score is included for context.
+† GPT-6.2 Astra · Agent k01 在迷雾地图中出现运行错误。 GPT-6.2 Astra · Agent k01 encountered runtime errors on fog maps.
 
 ## 极端物理 / Extreme Worlds
 

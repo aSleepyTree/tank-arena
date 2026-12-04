@@ -14,7 +14,7 @@ node serve.mjs
 
 Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Choose **Challenge a bot** to drive with **WASD** and fire with **Space**, or choose **Local multiplayer** to set up 2–4 tanks on one computer, each controlled by a player or a bot. Open **Controls and key bindings** to change keys or give one player mouse control.
 
-Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone. These replays were recorded on an earlier engine version.
+Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces four opponents alone.
 
 <table>
 <tr>
@@ -31,18 +31,16 @@ Tank Arena is an independent project inspired by Sublab Games’ shared-screen m
 
 ## One vs. Eight
 
-There’s nowhere to hide in the open arena. See how long the cyan tank lasts against eight opponents.
+See how long the cyan tank lasts against eight opponents in an open arena.
 
 ![Eight tanks converge on the cyan champion in an open arena](media/classic-champion-1v8-en-fixed.webp)
 
 ## Strategies and Standings
 
-Try [SOTAAAAA for Classic](bots/champions/bot_v1_fast.js), [the Inertia version](bots/champions/bot_v2_fast.js), and [the UniTank version](bots/champions/ood/ood_clean.js). [AlphaTank V6.5](bots/baselines/alphatank_ego.js) offers a reinforcement-learning opponent in Classic.
-
 The three tables rank strategies in one-on-one matches in Classic, Inertia, and UniTank. Each engine’s mean Elo is set to 1500. Compare ratings within the same table.
 
 - **Our strategies** include SOTAAAAA for Classic, SOTAAAAA · Inertia, and SOTAAAAA · UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
-- **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
+- **AlphaTank V6.5** uses reinforcement learning to pick its moves. It faces SOTAAAAA in the four-tank match above.
 - **Gemini 4 Hydrogen’s ricochet and evasion strategy** uses geometry to find bank shots and predict incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
 
 Click a strategy name to open its source. To run a built-in strategy, choose its engine and pass the Run ID to `--red` or `--green`. Entries from the same model have distinct run IDs. For example, run Gemini 4 Carbon against SOTAAAAA:
@@ -58,7 +56,7 @@ Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mo
 | Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
 | 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2027.6 |
-| 2 | [ASleepyTree](bots/baselines/alphatank_ego.js) | `alphatank_ego` | 1775.9 |
+| 2 | [AlphaTank V6.5 · ASleepyTree](bots/baselines/alphatank_ego.js) | `alphatank_ego` | 1775.9 |
 | 3 | [Gemini 4 Hydrogen · Ricochet and evasion](bots/baselines/pro_tactician.js) | `pro_tactician` | 1732.8 |
 | 4 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 1670.0 |
 | 5 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1640.8 |
@@ -105,7 +103,7 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 
 | Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 1604.8 |
+| 1 | [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 1604.8 |
 | 2 | [SysID-V4.6 U1 · ASleepyTree](bots/ood_archive/ut_v46_u1.js) | `ut_v46_u1` | 1575.3 |
 | 3 | [SysID-V4.5 U1 · ASleepyTree](bots/ood_archive/ut_v45_u1.js) | `ut_v45_u1` | 1567.0 |
 | 4 | [SysID-V4.3 U3 · ASleepyTree](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 1530.5 |
@@ -114,7 +112,7 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 
 ## Challenge SOTAAAAA and submit your strategy
 
-Pick your engine and play a head-to-head match against its SOTAAAAA strategy. The runner alternates spawn sides and uses a fixed starting seed. Send the strategy name, engine, JavaScript source or a link, and your match command and win/loss/draw totals. Every score is welcome. Readers with repository access can submit through Issues. [Open a strategy submission issue](https://github.com/aSleepyTree/tank-arena/issues/new?title=Bot%20submission%3A%20)
+Pick your engine and play a head-to-head match against its SOTAAAAA strategy. The runner alternates spawn sides and uses a fixed starting seed. Send the strategy name, engine, JavaScript source or a link, and your match command and win/loss/draw totals. [Submit your strategy through Issues (requires repository access)](https://github.com/aSleepyTree/tank-arena/issues/new?title=Bot%20submission%3A%20)
 
 | Engine | SOTAAAAA run ID | Suggested test |
 | --- | --- | --- |

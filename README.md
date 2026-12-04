@@ -14,7 +14,7 @@ node serve.mjs
 
 等终端提示本地服务已启动，再把 `http://127.0.0.1:8080/` 复制到浏览器地址栏。点 **挑战电脑对手**，用 **WASD** 移动，**空格**开火。也可以点 **多人同屏**，在同一台电脑上组一场 2–4 辆坦克的对战，每辆都可以选真人或策略。到 **操作与键位** 可以改键，或给其中一位玩家切换鼠标。
 
-四辆坦克在白底迷宫里各自为战。另一边，经典冠军一人顶着四辆坦克的交叉火力。下方是旧版引擎录制的历史回放。
+四辆坦克在白底迷宫里各自为战。另一边，经典冠军一人顶着四辆坦克的交叉火力。
 
 <table>
 <tr>
@@ -31,18 +31,16 @@ Tank 竞技场是一个独立项目，灵感来自 Sublab Games 的迷宫同屏�
 
 ## 一打八
 
-这次没墙可躲。看青色坦克能在八辆车的围攻下撑多久。
+在开阔场地上，看青色坦克能在八辆车的围攻下撑多久。
 
 ![八辆坦克从四面围攻开阔场地中的青色冠军](media/classic-champion-1v8-zh-fixed.webp)
 
 ## 策略与榜单
 
-推荐试玩 [经典搜索策略 SOTAAAAA](bots/champions/bot_v1_fast.js)、[惯性版](bots/champions/bot_v2_fast.js)、[UniTank 泛化版](bots/champions/ood/ood_clean.js)。经典模式也可以试 [AlphaTank V6.5](bots/baselines/alphatank_ego.js)，它用强化学习选择动作。
-
 三张榜分别展示经典、惯性和 UniTank 的一对一排名。每个引擎的平均 Elo 定为 1500，分数在各自的榜单内比较。
 
 - **自研策略**包括 SOTAAAAA（经典）、SOTAAAAA · 惯性和 SOTAAAAA · 泛化。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
-- **AlphaTank** 用强化学习选动作。首屏那场四车混战里，它和搜索冠军同场较量。
+- **AlphaTank V6.5** 用强化学习选动作，在上面的四车混战中与 SOTAAAAA 同场较量。
 - **Gemini 4 Hydrogen 的反弹与避弹策略**用几何规则找反弹射线，并预测来弹。还有一组由大模型编写的对手，可以从入门打到高手。
 
 点策略名可以看源码。复用内置策略时，先选引擎，再把「运行 ID」填给 `--red` 或 `--green`。同一模型生成的不同策略用运行 ID 区分。例如让 Gemini 4 Carbon 对战 SOTAAAAA：
@@ -114,7 +112,7 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 ## 挑战 SOTAAAAA，提交你的策略
 
-选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。欢迎提交任何成绩。已有仓库访问权限的读者可以通过 Issue 投稿。 [开 Issue 提交策略](https://github.com/aSleepyTree/tank-arena/issues/new?title=Bot%20submission%3A%20)
+选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。[开 Issue 提交策略（需仓库访问权限）](https://github.com/aSleepyTree/tank-arena/issues/new?title=Bot%20submission%3A%20)
 
 | 引擎 | SOTAAAAA 运行 ID | 建议对局 |
 | --- | --- | --- |
