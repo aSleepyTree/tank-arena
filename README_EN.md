@@ -76,8 +76,8 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 
 | Rank | Strategy / model | Elo |
 | ---: | --- | ---: |
-| 1 | [Adaptive Search (original playstyle)](https://asleepytree.github.io/tank-trouble/bots/champions/ood/ood_clean.js) · ASleepyTree | 2269.5 |
-| 2 | [Adaptive Search (faster decisions)](https://asleepytree.github.io/tank-trouble/bots/champions/bot_ood_fast.js) · ASleepyTree | 2223.5 |
+| 1 | [Adaptive Search (original playstyle)](bots/champions/ood/ood_clean.js) · ASleepyTree | 2269.5 |
+| 2 | [Adaptive Search (faster decisions)](bots/champions/bot_ood_fast.js) · ASleepyTree | 2223.5 |
 
 **Generalization results** · [Full standings for all 14 entrants in each suite](docs/UNITANK_BENCHMARKS.md)
 

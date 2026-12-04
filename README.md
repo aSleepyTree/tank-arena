@@ -76,8 +76,8 @@
 
 | 名次 | 策略 / 模型 | Elo |
 | ---: | --- | ---: |
-| 1 | [自适应搜索（原版打法）](https://asleepytree.github.io/tank-trouble/bots/champions/ood/ood_clean.js) · ASleepyTree | 2269.5 |
-| 2 | [自适应搜索（快速决策）](https://asleepytree.github.io/tank-trouble/bots/champions/bot_ood_fast.js) · ASleepyTree | 2223.5 |
+| 1 | [自适应搜索（原版打法）](bots/champions/ood/ood_clean.js) · ASleepyTree | 2269.5 |
+| 2 | [自适应搜索（快速决策）](bots/champions/bot_ood_fast.js) · ASleepyTree | 2223.5 |
 
 **泛化测试记录** · [查看三组完整榜单，每组 14 个策略](docs/UNITANK_BENCHMARKS.md)
 
@@ -87,7 +87,7 @@
 | 8 个未见过的世界（零样本） | SysID-V4.6 U1 | 2170.8 |
 | 4 个规则变化更大的世界 | SysID-V4.5 U1 | 2066.9 |
 
-公开源码可以直接下载：[SysID-V4.6 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v46_u1.js) · [SysID-V4.5 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v45_u1.js)。这两份是研究评测版本，下载后可用命令行运行。[复现命令与参赛名单](docs/UNITANK_BENCHMARKS.md)
+研究版本源码：[SysID-V4.6 U1](bots/ood_archive/ut_v46_u1.js) · [SysID-V4.5 U1](bots/ood_archive/ut_v45_u1.js)。这两份是研究评测版本，下载后可用命令行运行。[复现命令与参赛名单](docs/UNITANK_BENCHMARKS.md) · [公开 GitHub 源码目录](https://github.com/aSleepyTree/aSleepyTree.github.io/tree/master/tank-trouble/bots)
 
 ## 提交你的策略
 

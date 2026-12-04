@@ -8,8 +8,8 @@ Each suite has 14 entrants. Elo is the mean across that suite’s worlds. Refere
 
 | 版本 / Variant | 源码 / Source |
 | --- | --- |
-| SysID-V4.6 U1 | [公开 JS / Public JS](../bots/ood_archive/ut_v46_u1.js) |
-| SysID-V4.5 U1 | [公开 JS / Public JS](../bots/ood_archive/ut_v45_u1.js) |
+| SysID-V4.6 U1 | [源码 / Source](../bots/ood_archive/ut_v46_u1.js) |
+| SysID-V4.5 U1 | [源码 / Source](../bots/ood_archive/ut_v45_u1.js) |
 | SysID-V4.6 U3 | [试玩版实现 / Browser release](../bots/champions/ood/ood_clean.js) |
 | SysID-V4.3 U3 | [内置对手 / Bundled opponent](../bots/ood_anchors/ut_v43_u3.js) |
 | SysID-V4 U1 | [内置对手 / Bundled opponent](../bots/ood_anchors/ut_v4_u1.js) |
@@ -28,10 +28,10 @@ node run_arena.mjs --engine ood --world OOD_ICE_FAST --red ./bots/ood_archive/ut
 
 | 名次 / Rank | 策略 / Model | 组别 / Track | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SysID-V4.6 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v46_u1.js) | 盲测 / Blind | 2300.9 |
-| 2 | [SysID-V4.6 U3](https://asleepytree.github.io/tank-trouble/bots/champions/ood/ood_clean.js) | 盲测 / Blind | 2294.2 |
-| 3 | [SysID-V4.5 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v45_u1.js) | 盲测 / Blind | 2256.3 |
-| 4 | [SysID-V4 U1](https://asleepytree.github.io/tank-trouble/bots/ood_anchors/ut_v4_u1.js) | 盲测 / Blind | 2042.6 |
+| 1 | [SysID-V4.6 U1](../bots/ood_archive/ut_v46_u1.js) | 盲测 / Blind | 2300.9 |
+| 2 | [SysID-V4.6 U3](../bots/champions/ood/ood_clean.js) | 盲测 / Blind | 2294.2 |
+| 3 | [SysID-V4.5 U1](../bots/ood_archive/ut_v45_u1.js) | 盲测 / Blind | 2256.3 |
+| 4 | [SysID-V4 U1](../bots/ood_anchors/ut_v4_u1.js) | 盲测 / Blind | 2042.6 |
 | 5 | SysID-V2 U3 | 盲测 / Blind | 1981.3 |
 | 6 | H20-v13d-it060 | 盲测 / Blind | 1894.8 |
 | 7 | L20-v9d-it020 | 盲测 / Blind | 1879.0 |
@@ -49,10 +49,10 @@ node run_arena.mjs --engine ood --world OOD_ICE_FAST --red ./bots/ood_archive/ut
 
 | 名次 / Rank | 策略 / Model | 组别 / Track | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SysID-V4.6 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v46_u1.js) | 盲测 / Blind | 2170.8 |
-| 2 | [SysID-V4.6 U3](https://asleepytree.github.io/tank-trouble/bots/champions/ood/ood_clean.js) | 盲测 / Blind | 2169.8 |
-| 3 | [SysID-V4.5 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v45_u1.js) | 盲测 / Blind | 2159.0 |
-| 4 | [SysID-V4 U1](https://asleepytree.github.io/tank-trouble/bots/ood_anchors/ut_v4_u1.js) | 盲测 / Blind | 2017.3 |
+| 1 | [SysID-V4.6 U1](../bots/ood_archive/ut_v46_u1.js) | 盲测 / Blind | 2170.8 |
+| 2 | [SysID-V4.6 U3](../bots/champions/ood/ood_clean.js) | 盲测 / Blind | 2169.8 |
+| 3 | [SysID-V4.5 U1](../bots/ood_archive/ut_v45_u1.js) | 盲测 / Blind | 2159.0 |
+| 4 | [SysID-V4 U1](../bots/ood_anchors/ut_v4_u1.js) | 盲测 / Blind | 2017.3 |
 | 5 | SysID-V2 U3 | 盲测 / Blind | 1953.5 |
 | 6 | H20-v13d-it060 | 盲测 / Blind | 1899.0 |
 | 7 | APEX-v4-b0-it075 | 盲测 / Blind | 1884.9 |
@@ -72,10 +72,10 @@ node run_arena.mjs --engine ood --world OOD_ICE_FAST --red ./bots/ood_archive/ut
 
 | 名次 / Rank | 策略 / Model | 组别 / Track | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SysID-V4.5 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v45_u1.js) | 盲测 / Blind | 2066.9 |
-| 2 | [SysID-V4.6 U3](https://asleepytree.github.io/tank-trouble/bots/champions/ood/ood_clean.js) | 盲测 / Blind | 2054.8 |
-| 3 | [SysID-V4.6 U1](https://asleepytree.github.io/tank-trouble/bots/ood_archive/ut_v46_u1.js) | 盲测 / Blind | 2048.1 |
-| 4 | [SysID-V4 U1](https://asleepytree.github.io/tank-trouble/bots/ood_anchors/ut_v4_u1.js) | 盲测 / Blind | 2004.9 |
+| 1 | [SysID-V4.5 U1](../bots/ood_archive/ut_v45_u1.js) | 盲测 / Blind | 2066.9 |
+| 2 | [SysID-V4.6 U3](../bots/champions/ood/ood_clean.js) | 盲测 / Blind | 2054.8 |
+| 3 | [SysID-V4.6 U1](../bots/ood_archive/ut_v46_u1.js) | 盲测 / Blind | 2048.1 |
+| 4 | [SysID-V4 U1](../bots/ood_anchors/ut_v4_u1.js) | 盲测 / Blind | 2004.9 |
 | 5 | SysID-V2 U3 | 盲测 / Blind | 1952.8 |
 | 6 | H20-v13d-it060 | 盲测 / Blind | 1913.4 |
 | 7 | V2-Champ-ZT4-it155 | 参考 / Reference | 1908.7 |
