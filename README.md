@@ -1,6 +1,6 @@
 # Tank 竞技场
 
-**[在线试玩 ↗](https://asleepytree.github.io/tank-trouble/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
+**[在线试玩 ↗](https://asleepytree.github.io/tank-trouble/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&players=2&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
 
 ## 在自己电脑上运行
 
@@ -12,7 +12,7 @@ cd tank-trouble-arena
 node serve.mjs
 ```
 
-等终端提示本地服务已启动，再把 `http://127.0.0.1:8080/` 复制到浏览器地址栏。进游戏后，用 **WASD** 开坦克，**空格**开火。
+等终端提示本地服务已启动，再把 `http://127.0.0.1:8080/` 复制到浏览器地址栏。点 **挑战电脑对手**，用 **WASD** 移动，**空格**开火。也可以点 **多人同屏**，在同一台电脑上 2–4 人对战。到 **操作与键位** 可以改键，或给其中一位玩家切换鼠标。
 
 四辆坦克在白底迷宫里各自为战。另一边，经典冠军一人顶着四辆坦克的交叉火力。
 
@@ -94,10 +94,26 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 | [SysID-V4.3 U3](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 2176.8 | 评测对手 |
 | [SysID-V4 U1](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 2011.2 | 评测对手 |
 
-[Elo 评测脚本](run_elo.mjs)用表里的固定参考分和新策略的对战成绩估算 Elo。胜一局计 1 分，平一局计半分。
+评测脚本把这三项作为固定参考分，用候选策略的对局结果估算 Elo。
 
-## 提交你的策略
+## 挑战 SOTAAAAA，提交你的策略
 
-写了一个更会躲弹、走位或反弹射击的 bot？欢迎[开 Issue 提交策略](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)。写上策略名、目标引擎和一两句话的思路，附上 JavaScript 代码块或源码链接。有对局录像或跑分也可以一起发。[查看 bot 接口和示例](BOT_GUIDE.md)
+选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。欢迎提交任何成绩。 [开 Issue 提交策略](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)
 
-[编写自己的 bot](BOT_GUIDE.md) · [MIT 许可](LICENSE)
+| 引擎 | SOTAAAAA 运行 ID | 建议对局 |
+| --- | --- | --- |
+| 经典（`v1`） | `sotaaaaa` | 100 局 |
+| 惯性（`v2`） | `sotaaaaa-inertia` | 100 局 |
+| 泛化（`ood`） | `sotaaaaa-unitank` | 108 局，加 `--world all_27`，每个世界 4 局 |
+
+例如在经典引擎里打 100 局，再用多个参考对手估算 Elo。
+
+```bash
+node run_arena.mjs --engine v1 --red ./my_bot.js --green sotaaaaa --games 100 --seed 100001 --workers 4
+node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --workers 4
+```
+
+- **对战胜率**是胜局数除以总局数。也请附上**对战得分率**，每胜一局计 1 分，平一局计半分。得分率高于 50% 表示这组对局占优。
+- **Elo** 用多个参考对手的固定分数估算。脚本用 Elo 的预期得分公式找出最符合实际战绩的评分，并给出 95% 置信区间。设你的分数为 `R`，对手为 `A`，单局预期得分是 `1 / (1 + 10^((A - R) / 400))`。这条命令的 `--games` 指对每位参考对手的局数。Elo 在同一引擎和评测配置内比较。UniTank 的 Elo 脚本使用 8 个盲测世界。 [Elo 评测脚本](run_elo.mjs)
+
+[查看策略接口与示例](BOT_GUIDE.md)

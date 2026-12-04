@@ -1,6 +1,6 @@
 # Tank Arena
 
-**[Play in your browser ↗](https://asleepytree.github.io/tank-trouble/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
+**[Play in your browser ↗](https://asleepytree.github.io/tank-trouble/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&players=2&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
 
 ## Run Locally
 
@@ -12,7 +12,7 @@ cd tank-trouble-arena
 node serve.mjs
 ```
 
-Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Drive with **WASD** and fire with **Space**.
+Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Choose **Challenge a bot** to drive with **WASD** and fire with **Space**, or choose **Local multiplayer** for 2–4 people on one computer. Open **Controls and key bindings** to change keys or give one player mouse control.
 
 Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone.
 
@@ -94,10 +94,26 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 | [SysID-V4.3 U3](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 2176.8 | Evaluation opponent |
 | [SysID-V4 U1](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 2011.2 | Evaluation opponent |
 
-The [Elo evaluator](run_elo.mjs) estimates a new strategy’s rating from its results against these fixed references. A win counts as one point and a draw as half a point.
+The evaluator uses these three fixed references to estimate candidate ratings.
 
-## Submit a Bot
+## Challenge SOTAAAAA and submit your strategy
 
-Built a bot that can outmaneuver the champions or find a better bank shot? [Open a strategy submission issue](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20). Include the bot's name, target engine, a short explanation, and a JavaScript code block or source link. Replays and match results are welcome. [See the bot API and starter example](BOT_GUIDE.md).
+Pick your engine and play a head-to-head match against its SOTAAAAA strategy. The runner alternates spawn sides and uses a fixed starting seed. Send the strategy name, engine, JavaScript source or a link, and your match command and win/loss/draw totals. Every score is welcome. [Open a strategy submission issue](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)
 
-[Build your own bot](BOT_GUIDE.md) · [MIT license](LICENSE)
+| Engine | SOTAAAAA run ID | Suggested test |
+| --- | --- | --- |
+| Classic (`v1`) | `sotaaaaa` | 100 games |
+| Inertia (`v2`) | `sotaaaaa-inertia` | 100 games |
+| UniTank (`ood`) | `sotaaaaa-unitank` | 108 games with `--world all_27`, four games per world |
+
+For example, run 100 Classic games with your bot.
+
+```bash
+node run_arena.mjs --engine v1 --red ./my_bot.js --green sotaaaaa --games 100 --seed 100001 --workers 4
+node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --workers 4
+```
+
+- **Head-to-head win rate** is wins divided by all games. Also report the **match score**, which counts each draw as half a win. A score above 50% means your strategy led that match.
+- **Elo** uses multiple opponents at fixed reference ratings. The evaluator finds the rating that best explains your results using the Elo expected-score curve and reports a 95% confidence interval. For your rating `R` and an opponent rated `A`, the expected score is `1 / (1 + 10^((A - R) / 400))`. `--games` is per opponent for this command. Compare Elo within the same engine and evaluation setup. The UniTank Elo command uses eight blind test worlds. [Elo evaluator](run_elo.mjs)
+
+[See the bot interface and starter example](BOT_GUIDE.md)
