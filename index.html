@@ -39,6 +39,8 @@
   .primary { padding: 11px 18px; min-height: 48px; display: inline-flex; align-items: center; gap: 12px; border-radius: 5px; color: #081119; background: var(--mint); font-weight: 780; }
   .primary:hover { background: #b7ffef; }
   .secondary { font-weight: 650; }
+  .credit { margin: 8px 0 0; color: var(--dim); font-size: 0.875rem; line-height: 1.5; }
+  .credit a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
   .siege-card { margin-top: 24px; display: flex; align-items: center; gap: 16px; max-width: 385px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
   .siege-card:hover { border-color: var(--mint); }
   .siege-card img { display: block; width: 128px; height: auto; border-radius: 4px; }
@@ -98,7 +100,7 @@
     <nav aria-label="主导航" data-en-aria-label="Main navigation">
       <a href="./web/champion-replay.html" data-en="Replays">回放</a>
       <a href="./web/index.html?engine=v1&amp;red=__human__&amp;green=sotaaaaa" data-en="Play">试玩</a>
-      <a href="https://github.com/aSleepyTree/tank-trouble-arena#readme" data-en-href="https://github.com/aSleepyTree/tank-trouble-arena/blob/main/README_EN.md" data-en="Back to GitHub">返回 GitHub</a>
+      <a href="https://github.com/aSleepyTree/tank-arena#readme" data-en-href="https://github.com/aSleepyTree/tank-arena/blob/main/README_EN.md" data-en="Back to GitHub">返回 GitHub</a>
       <a href="?lang=en" data-language-switch>English</a>
     </nav>
   </div>
@@ -131,6 +133,7 @@
       </div>
       <canvas id="preview" width="960" height="738" role="img" aria-label="坦克对战预览，颜色和战况标示各方" data-en-aria-label="Tank Arena replay preview. The labels identify the strategies controlling the tanks."></canvas>
       <p class="caption"><span id="preview-note" data-en="Loading replay…">正在加载回放…</span><a id="full-replay" href="./web/champion-replay.html?match=ffa"><span data-en="Full replay">完整回放</span><span aria-hidden="true"> ↗</span></a></p>
+      <p class="credit"><span data-en="An independent project inspired by Sublab Games.">独立项目，灵感来自 Sublab Games。</span> <a href="https://tanktrouble.com/" data-en="Play the original TankTrouble ↗">玩原版 TankTrouble ↗</a></p>
     </div>
   </section>
   <section class="modes" aria-label="按物理模式试玩" data-en-aria-label="Play by physics mode">

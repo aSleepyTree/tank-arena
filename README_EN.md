@@ -1,14 +1,14 @@
 # Tank Arena
 
-**[Play in your browser ↗](https://asleepytree.github.io/tank-trouble/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&players=2&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
+**[Play in your browser ↗](https://asleepytree.github.io/tank-arena/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
 
 ## Run Locally
 
 Use Node.js 18 or newer to serve the game locally.
 
 ```bash
-git clone https://github.com/aSleepyTree/tank-trouble-arena.git
-cd tank-trouble-arena
+git clone https://github.com/aSleepyTree/tank-arena.git
+cd tank-arena
 node serve.mjs
 ```
 
@@ -26,6 +26,8 @@ Four tanks fight it out in the classic white maze. In the next arena, the Classi
 <td><a href="media/classic-champion-1v4-en-fixed.webp"><img src="media/classic-champion-1v4-en-fixed.webp" alt="The cyan champion dodges incoming fire and shoots back at four orange tanks"></a></td>
 </tr>
 </table>
+
+Tank Arena is an independent project inspired by Sublab Games’ shared-screen maze battles and ricochet shots. [Play the original TankTrouble ↗](https://tanktrouble.com/)
 
 ## One vs. Eight
 
@@ -99,7 +101,7 @@ Tanks carry momentum, so strategies have to plan their turns and stops.
 
 ### UniTank · Generalization Engine
 
-The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds. [Play UniTank](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=en)
+The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds. [Play UniTank](https://asleepytree.github.io/tank-arena/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=en)
 
 | Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
@@ -112,7 +114,7 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 
 ## Challenge SOTAAAAA and submit your strategy
 
-Pick your engine and play a head-to-head match against its SOTAAAAA strategy. The runner alternates spawn sides and uses a fixed starting seed. Send the strategy name, engine, JavaScript source or a link, and your match command and win/loss/draw totals. Every score is welcome. Readers with repository access can submit through Issues. [Open a strategy submission issue](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)
+Pick your engine and play a head-to-head match against its SOTAAAAA strategy. The runner alternates spawn sides and uses a fixed starting seed. Send the strategy name, engine, JavaScript source or a link, and your match command and win/loss/draw totals. Every score is welcome. Readers with repository access can submit through Issues. [Open a strategy submission issue](https://github.com/aSleepyTree/tank-arena/issues/new?title=Bot%20submission%3A%20)
 
 | Engine | SOTAAAAA run ID | Suggested test |
 | --- | --- | --- |

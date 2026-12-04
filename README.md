@@ -1,14 +1,14 @@
 # Tank 竞技场
 
-**[在线试玩 ↗](https://asleepytree.github.io/tank-trouble/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-trouble/web/index.html?engine=v1&players=2&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
+**[在线试玩 ↗](https://asleepytree.github.io/tank-arena/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
 
 ## 在自己电脑上运行
 
 用 Node.js 18 或更新版本启动本地网页。
 
 ```bash
-git clone https://github.com/aSleepyTree/tank-trouble-arena.git
-cd tank-trouble-arena
+git clone https://github.com/aSleepyTree/tank-arena.git
+cd tank-arena
 node serve.mjs
 ```
 
@@ -26,6 +26,8 @@ node serve.mjs
 <td><a href="media/classic-champion-1v4-zh-fixed.webp"><img src="media/classic-champion-1v4-zh-fixed.webp" alt="青色坦克闪过炮火，向围攻它的四辆橙色坦克还击"></a></td>
 </tr>
 </table>
+
+Tank 竞技场是一个独立项目，灵感来自 Sublab Games 的迷宫同屏对战和墙面反弹。 [玩原版 TankTrouble ↗](https://tanktrouble.com/)
 
 ## 一打八
 
@@ -99,7 +101,7 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 ### UniTank 泛化引擎
 
-同一个 bot 去打不同物理规则的地图。它看得到坦克和子弹怎么动，得自己从观察里判断冰面有多滑、子弹碰墙会怎么弹。这个引擎有 27 个世界。[试玩泛化引擎](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=zh)
+同一个 bot 去打不同物理规则的地图。它看得到坦克和子弹怎么动，得自己从观察里判断冰面有多滑、子弹碰墙会怎么弹。这个引擎有 27 个世界。[试玩泛化引擎](https://asleepytree.github.io/tank-arena/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=zh)
 
 | 名次 | 策略 / 模型 | 运行 ID | Elo |
 | ---: | --- | --- | ---: |
@@ -112,7 +114,7 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 ## 挑战 SOTAAAAA，提交你的策略
 
-选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。欢迎提交任何成绩。已有仓库访问权限的读者可以通过 Issue 投稿。 [开 Issue 提交策略](https://github.com/aSleepyTree/tank-trouble-arena/issues/new?title=Bot%20submission%3A%20)
+选定引擎，让你的策略和对应的 SOTAAAAA 打一组对局。评测脚本会用固定起始种子，并轮换出生方。提交时附上策略名、目标引擎、源码或链接，以及运行命令和胜／负／平局数。欢迎提交任何成绩。已有仓库访问权限的读者可以通过 Issue 投稿。 [开 Issue 提交策略](https://github.com/aSleepyTree/tank-arena/issues/new?title=Bot%20submission%3A%20)
 
 | 引擎 | SOTAAAAA 运行 ID | 建议对局 |
 | --- | --- | --- |
