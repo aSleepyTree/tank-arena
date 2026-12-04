@@ -1,6 +1,6 @@
 # Tank 竞技场
 
-**[在线试玩 ↗](https://asleepytree.github.io/tank-arena/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=zh)** · **[挑战一打四](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
+**[在线试玩 ↗](https://asleepytree.github.io/tank-arena/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=zh)** · **[观战一打四](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
 
 ## 在自己电脑上运行
 
@@ -14,7 +14,7 @@ node serve.mjs
 
 等终端提示本地服务已启动，再把 `http://127.0.0.1:8080/` 复制到浏览器地址栏。点 **挑战电脑对手**，用 **WASD** 移动，**空格**开火。也可以点 **多人同屏**，在同一台电脑上组一场 2–4 辆坦克的对战，每辆都可以选真人或策略。到 **操作与键位** 可以改键，或给其中一位玩家切换鼠标。
 
-在「对战方式」中选一打二到一打八。红方可以由玩家或策略控制，其他坦克组成围攻队。点 **导出对局记录** 下载包含种子、阵容、每帧输入和结果的 JSON。想保存视频，点 **录制新一局**，对局结束后下载 MP4 或 WebM，格式取决于浏览器。
+在「对战方式」中选一打二到一打八，观看 SOTAAAAA 单挑围攻队。想亲自上场时，把红方切成「玩家」。点 **导出对局记录** 下载包含种子、阵容、每个模拟步的输入和结果的 JSON。想保存视频，点 **录制新一局**，对局结束后下载 MP4 或 WebM，格式取决于浏览器。
 
 四辆坦克在白底迷宫里各自为战。另一边，经典冠军一人顶着四辆坦克的交叉火力。
 
