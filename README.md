@@ -1,6 +1,6 @@
 # Tank 竞技场
 
-**[在线试玩 ↗](https://asleepytree.github.io/tank-arena/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=zh)** · **[观战一打四](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
+**[在线试玩 ↗](https://asleepytree.github.io/tank-arena/?lang=zh)** · **[亲自上场](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=zh)** · **[多人同屏](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=zh)** · **[观战一打四](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&seed=100890&lang=zh)** · [策略与榜单](#策略与榜单) · [English](README_EN.md)
 
 ## 在自己电脑上运行
 

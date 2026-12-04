@@ -1,6 +1,6 @@
 # Tank Arena
 
-**[Play in your browser ↗](https://asleepytree.github.io/tank-arena/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=en)** · **[Watch 1 vs 4 live](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
+**[Play in your browser ↗](https://asleepytree.github.io/tank-arena/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=en)** · **[Watch 1 vs 4 live](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&seed=100890&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
 
 ## Run Locally
 
