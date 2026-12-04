@@ -12,7 +12,7 @@ cd tank-trouble-arena
 node serve.mjs
 ```
 
-Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Choose **Challenge a bot** to drive with **WASD** and fire with **Space**, or choose **Local multiplayer** for 2–4 people on one computer. Open **Controls and key bindings** to change keys or give one player mouse control.
+Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Choose **Challenge a bot** to drive with **WASD** and fire with **Space**, or choose **Local multiplayer** to set up 2–4 tanks on one computer, each controlled by a player or a bot. Open **Controls and key bindings** to change keys or give one player mouse control.
 
 Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces an entire squad alone.
 
