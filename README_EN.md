@@ -33,8 +33,6 @@ Click a strategy name to open its source. To run a built-in strategy, choose its
 node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 ```
 
-[Archived strategies and ratings](docs/STRATEGY_ARCHIVE.md)
-
 ### V1 Classic
 
 Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mode.
@@ -77,23 +75,11 @@ Momentum carries the tank through turns, so every bot has to plan when to brake.
 
 ### UniTank · Generalization Engine
 
-The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds: seven presets and the three blind test suites below. [Play UniTank](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=en)
-
-**Current strategy**
+The same bot plays across worlds with different physics. It watches how tanks move and how shells rebound to figure out the rules. UniTank has 27 worlds. [Play UniTank](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=en)
 
 | Rank | Strategy / model | Run ID | Elo |
 | ---: | --- | --- | ---: |
 | 1 | [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 |
-
-**Generalization results** · [Full standings for all 14 entrants in each suite](docs/UNITANK_BENCHMARKS.md)
-
-| Test suite | Best-scoring version | Elo |
-| --- | --- | ---: |
-| Eight blind benchmark worlds | SysID-V4.6 U1 | 2300.9 |
-| Eight unseen worlds (zero-shot) | SysID-V4.6 U1 | 2170.8 |
-| Four worlds with more extreme rules | SysID-V4.5 U1 | 2066.9 |
-
-These are historical research results. Elo scores are comparable within each engine or test suite. [Full bot roster](bots_manifest.json)
 
 ## Submit a Bot
 

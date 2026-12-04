@@ -33,8 +33,6 @@
 node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 ```
 
-[旧版策略源码与成绩](docs/STRATEGY_ARCHIVE.md)
-
 ### V1 经典
 
 瞬间转向，借墙反弹。**SOTAAAAA** 是经典模式的默认对手。
@@ -77,23 +75,11 @@ node run_arena.mjs --engine v1 --red classic-advanced-3 --green sotaaaaa
 
 ### UniTank 泛化引擎
 
-同一个 bot 去打不同物理规则的地图。它看得到坦克和子弹怎么动，得自己从观察里判断冰面有多滑、子弹碰墙会怎么弹。这个引擎有 27 个世界，包含 7 个预设和下面 3 组盲测地图。[试玩泛化引擎](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=zh)
-
-**当前主力策略**
+同一个 bot 去打不同物理规则的地图。它看得到坦克和子弹怎么动，得自己从观察里判断冰面有多滑、子弹碰墙会怎么弹。这个引擎有 27 个世界。[试玩泛化引擎](https://asleepytree.github.io/tank-trouble/web/index.html?engine=ood&world=OOD_ICE_FAST&red=__human__&green=sotaaaaa-unitank&lang=zh)
 
 | 名次 | 策略 / 模型 | 运行 ID | Elo |
 | ---: | --- | --- | ---: |
 | 1 | [SOTAAAAA · 泛化 · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 2269.5 |
-
-**泛化测试记录** · [查看三组完整榜单，每组 14 个策略](docs/UNITANK_BENCHMARKS.md)
-
-| 场景 | 表现最佳的版本 | Elo |
-| --- | --- | ---: |
-| 8 个基础盲测世界 | SysID-V4.6 U1 | 2300.9 |
-| 8 个未见过的世界（零样本） | SysID-V4.6 U1 | 2170.8 |
-| 4 个规则变化更大的世界 | SysID-V4.5 U1 | 2066.9 |
-
-研究版本源码：[SysID-V4.6 U1](bots/ood_archive/ut_v46_u1.js) · [SysID-V4.5 U1](bots/ood_archive/ut_v45_u1.js)。这两份是研究评测版本，下载后可用命令行运行。[复现命令与参赛名单](docs/UNITANK_BENCHMARKS.md) · [公开 GitHub 源码目录](https://github.com/aSleepyTree/aSleepyTree.github.io/tree/master/tank-trouble/bots)
 
 ## 提交你的策略
 
