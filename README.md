@@ -23,37 +23,36 @@
 
 ## 策略与榜单
 
-- **自研策略**包括经典引擎的 SOTAAAAA、GT-V31C，惯性引擎的 V2-GT-V5.8A，以及盲测引擎的 SysID-V4.6 U3。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
+- **自研策略**包括经典引擎的 SOTAAAAA，惯性引擎的 V2-GT-V5.8A，以及盲测引擎的 SysID-V4.6 U3。它们会模拟坦克和子弹接下来的走向。V1 用反弹弹道逼位，V2 还要算上转弯和刹车的惯性，UniTank 则会从观察里推断当前的物理规则。
 - **AlphaTank** 用强化学习选动作。首屏那场四车混战里，它和搜索冠军同场较量。
 - **Gemini 4 Hydrogen 的反弹与避弹策略**用几何规则找反弹射线，并预测来弹。还有一组由大模型编写的对手，可以从入门打到高手。
 
 ### V1 经典
 
-瞬间转向，借墙反弹。**SOTAAAAA** 是现在的默认对手，由 GT-V31C 调整而来。围攻实录里用的是 **GT-V31C**。
+瞬间转向，借墙反弹。**SOTAAAAA** 是经典模式的默认对手。
 
 | 名次 | 策略 / 模型 | Elo |
 | ---: | --- | ---: |
 | 1 | SOTAAAAA · ASleepyTree | 2427.9 |
-| 2 | GT-V31C · ASleepyTree | 2422.2 |
-| 3 | AlphaTank V6.5 · ASleepyTree | 2225.0 |
-| 4 | GPT-6.2 Sol | 2079.1 |
-| 5 | GPT-6.2 Astra | 1969.3 |
-| 6 | Gemini 4 Carbon | 1954.7 |
-| 7 | Gemini 4 Hydrogen（经典赛参赛版） | 1948.1 |
-| 8 | Claude Opus 5.5 | 1880.0 |
-| 9 | Gemini 4 Hydrogen（反弹与避弹） | 1868.9 |
-| 10 | Gemini 4 Argon | 1848.7 |
-| 11 | Claude Sonnet 5.5 | 1739.6 |
-| 12 | DeepSeek V4.1 Flash（推理版） | 1722.0 |
-| 13 | Gemini 3.8 Flash | 1709.3 |
-| 14 | 豆包 Seed 2.1 Lite | 1502.4 |
-| 15 | 通义千问 3.8 Max | 1456.4 |
-| 16 | Kimi K2.6 | 1450.8 |
-| 17 | 智谱 GLM 5.3 | 1445.2 |
-| 18 | 豆包 Seed 2.1 Pro | 1412.5 |
-| 19 | DeepSeek V4.1 Flash（直出版） | 1269.9 |
-| 20 | GPT-6 Luna | 1159.1 |
-| 21 | 豆包 Seed 2.0 Lite | 970.6 |
+| 2 | AlphaTank V6.5 · ASleepyTree | 2225.0 |
+| 3 | GPT-6.2 Sol | 2079.1 |
+| 4 | GPT-6.2 Astra | 1969.3 |
+| 5 | Gemini 4 Carbon | 1954.7 |
+| 6 | Gemini 4 Hydrogen（经典赛参赛版） | 1948.1 |
+| 7 | Claude Opus 5.5 | 1880.0 |
+| 8 | Gemini 4 Hydrogen（反弹与避弹） | 1868.9 |
+| 9 | Gemini 4 Argon | 1848.7 |
+| 10 | Claude Sonnet 5.5 | 1739.6 |
+| 11 | DeepSeek V4.1 Flash（推理版） | 1722.0 |
+| 12 | Gemini 3.8 Flash | 1709.3 |
+| 13 | 豆包 Seed 2.1 Lite | 1502.4 |
+| 14 | 通义千问 3.8 Max | 1456.4 |
+| 15 | Kimi K2.6 | 1450.8 |
+| 16 | 智谱 GLM 5.3 | 1445.2 |
+| 17 | 豆包 Seed 2.1 Pro | 1412.5 |
+| 18 | DeepSeek V4.1 Flash（直出版） | 1269.9 |
+| 19 | GPT-6 Luna | 1159.1 |
+| 20 | 豆包 Seed 2.0 Lite | 970.6 |
 
 ### V2 惯性
 

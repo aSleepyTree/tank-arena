@@ -23,37 +23,36 @@ There’s nowhere to hide in the open arena. See how long the cyan tank lasts ag
 
 ## Strategies and Standings
 
-- **Our strategies** include SOTAAAAA and GT-V31C for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
+- **Our strategies** include SOTAAAAA for Classic, V2-GT-V5.8A for Inertia, and SysID-V4.6 U3 for UniTank. They simulate where tanks and shells will go next. V1 uses bank shots to pressure opponents into moving. V2 also plans around inertia, and UniTank infers the physics from observations.
 - **AlphaTank** uses reinforcement learning to pick its moves. It faces the search champion in the featured four-tank match.
 - **Gemini 4 Hydrogen’s ricochet and evasion strategy** uses geometry to find bank shots and predict incoming fire. The arena also includes language-model-written opponents at several difficulty levels.
 
 ### V1 Classic
 
-Instant turns and bank shots. **SOTAAAAA** is the default opponent and builds on **GT-V31C**, the strategy in the siege footage.
+Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mode.
 
 | Rank | Strategy / model | Elo |
 | ---: | --- | ---: |
 | 1 | SOTAAAAA · ASleepyTree | 2427.9 |
-| 2 | GT-V31C · ASleepyTree | 2422.2 |
-| 3 | AlphaTank V6.5 · ASleepyTree | 2225.0 |
-| 4 | GPT-6.2 Sol | 2079.1 |
-| 5 | GPT-6.2 Astra | 1969.3 |
-| 6 | Gemini 4 Carbon | 1954.7 |
-| 7 | Gemini 4 Hydrogen (classic benchmark entry) | 1948.1 |
-| 8 | Claude Opus 5.5 | 1880.0 |
-| 9 | Gemini 4 Hydrogen (ricochet & evasion) | 1868.9 |
-| 10 | Gemini 4 Argon | 1848.7 |
-| 11 | Claude Sonnet 5.5 | 1739.6 |
-| 12 | DeepSeek V4.1 Flash (reasoning) | 1722.0 |
-| 13 | Gemini 3.8 Flash | 1709.3 |
-| 14 | Doubao Seed 2.1 Lite | 1502.4 |
-| 15 | Qwen 3.8 Max | 1456.4 |
-| 16 | Kimi K2.6 | 1450.8 |
-| 17 | GLM 5.3 | 1445.2 |
-| 18 | Doubao Seed 2.1 Pro | 1412.5 |
-| 19 | DeepSeek V4.1 Flash (direct) | 1269.9 |
-| 20 | GPT-6 Luna | 1159.1 |
-| 21 | Doubao Seed 2.0 Lite | 970.6 |
+| 2 | AlphaTank V6.5 · ASleepyTree | 2225.0 |
+| 3 | GPT-6.2 Sol | 2079.1 |
+| 4 | GPT-6.2 Astra | 1969.3 |
+| 5 | Gemini 4 Carbon | 1954.7 |
+| 6 | Gemini 4 Hydrogen (classic benchmark entry) | 1948.1 |
+| 7 | Claude Opus 5.5 | 1880.0 |
+| 8 | Gemini 4 Hydrogen (ricochet & evasion) | 1868.9 |
+| 9 | Gemini 4 Argon | 1848.7 |
+| 10 | Claude Sonnet 5.5 | 1739.6 |
+| 11 | DeepSeek V4.1 Flash (reasoning) | 1722.0 |
+| 12 | Gemini 3.8 Flash | 1709.3 |
+| 13 | Doubao Seed 2.1 Lite | 1502.4 |
+| 14 | Qwen 3.8 Max | 1456.4 |
+| 15 | Kimi K2.6 | 1450.8 |
+| 16 | GLM 5.3 | 1445.2 |
+| 17 | Doubao Seed 2.1 Pro | 1412.5 |
+| 18 | DeepSeek V4.1 Flash (direct) | 1269.9 |
+| 19 | GPT-6 Luna | 1159.1 |
+| 20 | Doubao Seed 2.0 Lite | 970.6 |
 
 ### V2 Inertia
 
