@@ -1,6 +1,6 @@
 # Tank Arena
 
-**[Play in your browser ↗](https://asleepytree.github.io/tank-arena/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
+**[Play in your browser ↗](https://asleepytree.github.io/tank-arena/?lang=en)** · **[Challenge a bot](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&red=__human__&green=sotaaaaa&lang=en)** · **[Local multiplayer](https://asleepytree.github.io/tank-arena/web/index.html?engine=v1&players=2&lang=en)** · **[Play 1 vs 4](https://asleepytree.github.io/tank-arena/web/index.html?mode=siege&players=5&lang=en)** · [Strategies and standings](#strategies-and-standings) · [简体中文](README.md)
 
 ## Run Locally
 
@@ -13,6 +13,8 @@ node serve.mjs
 ```
 
 Once the terminal reports that the server is running, paste `http://127.0.0.1:8080/?lang=en` into your browser. Choose **Challenge a bot** to drive with **WASD** and fire with **Space**, or choose **Local multiplayer** to set up 2–4 tanks on one computer, each controlled by a player or a bot. Open **Controls and key bindings** to change keys or give one player mouse control.
+
+Choose 1 vs 2 through 1 vs 8 under **Play mode**. A player or bot controls red, and the other tanks fight as a team. **Export match record** downloads a JSON file with the seed, lineup, inputs for each tick, and result. To save a video, select **Record a new round** and download the MP4 or WebM when the round finishes. The browser determines the format.
 
 Four tanks fight it out in the classic white maze. In the next arena, the Classic champion faces four opponents alone.
 

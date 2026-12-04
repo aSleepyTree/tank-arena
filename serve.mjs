@@ -27,7 +27,7 @@ const server = http.createServer(async (req, res) => {
   try {
     const [rawPath, query] = (req.url || '/').split('?', 2);
     const params = new URLSearchParams(query);
-    const liveMatch = ['engine', 'world', 'red', 'green', 'seed'].some(key => params.has(key));
+    const liveMatch = ['engine', 'world', 'red', 'green', 'seed', 'mode', 'players'].some(key => params.has(key));
     const relPath = rawPath === '/'
       ? (liveMatch ? 'web/index.html' : 'index.html')
       : rawPath.replace(/^\/+/, '');

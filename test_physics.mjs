@@ -93,3 +93,30 @@ predictor.stepBulletExact(simulated, 0.09);
 stepBulletPhysics(actual, 0.09, maze.walls, maze.wallThickness);
 for (const key of ['x', 'y', 'vx', 'vy', 'bounces']) assert.equal(simulated[key], actual[key]);
 console.log('PASS collision regressions across five engine modes, plus strategy geometry parity.');
+
+const siege = new TankTroubleFFAGame({ seed: 100890, slots: 9, siege: true });
+assert.equal(siege.tanks.length, 9);
+assert.deepEqual(siege.getBotState('green').enemies.map(t => t.id), ['red']);
+assert.equal(siege.getBotState('red').enemies.length, 8);
+
+// A shell passes through an ally and hits the solo tank behind it.
+siege.maze.walls = [];
+siege.tanks.forEach((tank, i) => { Object.assign(tank, { x: 50 + 65 * i, y: 200 }); });
+siege.getTank('blue').y = siege.getTank('red').y = 100;
+siege.getTank('blue').x = 75;
+siege.getTank('red').x = 125;
+siege.bullets.push({
+  x: 45, y: 100, vx: 6600, vy: 0, owner: 'green',
+  radius: 3.5, age: 0, maxLife: 8.5, bounces: 0, kind: 'normal',
+});
+siege.step();
+assert.equal(siege.getTank('blue').alive, true);
+assert.equal(siege.getTank('red').alive, false);
+while (!siege.roundOver) siege.step();
+assert.equal(siege.winner, 'opponents');
+
+const soloWins = new TankTroubleFFAGame({ seed: 100890, slots: 5, siege: true });
+for (const tank of soloWins.tanks.slice(1)) tank.alive = false;
+while (!soloWins.roundOver) soloWins.step();
+assert.equal(soloWins.winner, 'red');
+console.log('PASS siege targets, friendly-fire rules, and team victory.');
