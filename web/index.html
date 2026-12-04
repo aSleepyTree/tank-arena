@@ -82,7 +82,7 @@
 import { TankTroubleGame, BOT_HELPERS } from '../engines/v1/game.js';
 import { TankTroubleV2Game, BOT_HELPERS_V2 } from '../engines/v2/game_v2.js';
 import { UniTankGame, UNITANK_HELPERS } from '../engines/ood/unitank_game.js';
-import { PRESETS, makeSpec } from '../engines/ood/spec.js';
+import { PRESETS } from '../engines/ood/spec.js';
 
 const OOD_PRESET_NAMES = [
   'OOD_ICE_FAST', 'OOD_HEAVY_BOUNCE', 'OOD_RICOCHET_TURBO',
@@ -100,13 +100,14 @@ for (const grp of ['MOCK_OOD_V1', 'MOCK_OOD_V2', 'MOCK_OOD_V3']) {
 const allBots = [
   ...manifest.champions.map((b) => ({ ...b, label: `[Champ] ${b.id} (${b.elo})` })),
   ...(manifest.baselines || []).map((b) => ({ ...b, label: `[Base] ${b.id} (${b.v1_elo})` })),
-  ...manifest.llm_v1.map((b) => ({ ...b, engine: 'v1', label: `[V1 LLM] ${b.id} (${b.v1_elo})` })),
-  ...manifest.llm_v2.map((b) => ({ ...b, engine: 'v2', label: `[V2 LLM] ${b.id}${b.v2_elo ? ` (${b.v2_elo})` : ''}` })),
+  ...manifest.llm_v1.map((b) => ({ ...b, engine: 'v1', label: `${b.name} (${b.v1_elo} Elo)` })),
+  ...manifest.llm_v2.map((b) => ({ ...b, engine: 'v2', label: `${b.name}${b.v2_elo ? ` (${b.v2_elo} Elo)` : ''}` })),
   ...manifest.ood_anchors.map((b) => ({ ...b, engine: 'ood', label: `[OOD] ${b.id} (${b.ood_v1_elo})` })),
   { id: 'example_my_bot', engine: 'all', file: 'bots/example_my_bot.js', label: '[Template] example_my_bot' },
   { id: '__human__', engine: 'all', file: null, label: 'Human (WASD / Arrows + Space)' },
 ];
 const botById = Object.fromEntries(allBots.map((b) => [b.id, b]));
+const botByAlias = Object.fromEntries(allBots.filter(b => b.alias).map(b => [b.alias, b]));
 const modCache = new Map();
 
 const keys = new Set();
@@ -155,13 +156,12 @@ for (const w of Object.keys(allWorlds)) {
   opt.value = w; opt.textContent = w;
   worldSel.appendChild(opt);
 }
-for (const b of allBots) {
-  const o1 = document.createElement('option'); o1.value = b.id; o1.textContent = b.label; redSel.appendChild(o1);
-  const o2 = document.createElement('option'); o2.value = b.id; o2.textContent = b.label; greenSel.appendChild(o2);
-}
-
 function setDefaultsForEngine(eng) {
   worldWrap.style.display = eng === 'ood' ? 'flex' : 'none';
+  const bots = allBots.filter(b => b.engine === eng || b.engine === 'all');
+  for (const select of [redSel, greenSel]) {
+    select.replaceChildren(...bots.map(b => new Option(b.label, b.id)));
+  }
   if (eng === 'v1') { redSel.value = 'v1_fast'; greenSel.value = 'llm_v1_t1_a'; }
   else if (eng === 'v2') { redSel.value = 'v2_fast'; greenSel.value = 'llm_v2_t1_a'; }
   else { redSel.value = 'ood_fast'; greenSel.value = 'ut_v43_u3'; }
@@ -171,8 +171,11 @@ const q = new URLSearchParams(location.search);
 if (q.get('engine') && ['v1', 'v2', 'ood'].includes(q.get('engine'))) engineSel.value = q.get('engine');
 setDefaultsForEngine(engineSel.value);
 if (q.get('world') && allWorlds[q.get('world')]) worldSel.value = q.get('world');
-if (q.get('red') && botById[q.get('red')]) redSel.value = q.get('red');
-if (q.get('green') && botById[q.get('green')]) greenSel.value = q.get('green');
+for (const [side, select] of [['red', redSel], ['green', greenSel]]) {
+  const name = q.get(side);
+  const bot = botByAlias[name] ?? botById[name];
+  if (bot && [...select.options].some(option => option.value === bot.id)) select.value = bot.id;
+}
 if (q.get('seed')) seedInp.value = Number(q.get('seed')) || 100001;
 
 let game = null, bRed = null, bGreen = null, helpers = BOT_HELPERS, isOod = false;
@@ -195,7 +198,7 @@ async function startMatch(resetScore = false) {
     helpers = BOT_HELPERS_V2;
   } else {
     const ov = allWorlds[worldSel.value] || PRESETS.OOD_ICE_FAST;
-    game = new UniTankGame({ ...makeSpec({ ...ov, hideConfig: true, maxRoundTime: 30, recordEvents: false }), seed });
+    game = new UniTankGame({ spec: ov, seed, hideConfig: true, maxRoundTime: 30, recordEvents: false });
     helpers = UNITANK_HELPERS;
   }
   canvas.width = game.maze.cols * game.maze.cellSize;

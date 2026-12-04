@@ -4,7 +4,7 @@
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { resolve, extname, dirname } from 'node:path';
+import { resolve, extname, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -18,6 +18,8 @@ const MIME = {
   '.json': 'application/json; charset=utf-8',
   '.css':  'text/css; charset=utf-8',
   '.svg':  'image/svg+xml',
+  '.gif':  'image/gif',
+  '.png':  'image/png',
 };
 
 const server = http.createServer(async (req, res) => {
@@ -29,7 +31,7 @@ const server = http.createServer(async (req, res) => {
       ? (liveMatch ? 'web/index.html' : 'web/home.html')
       : rawPath.replace(/^\/+/, '');
     const absPath = resolve(ROOT, relPath);
-    if (!absPath.startsWith(ROOT)) {
+    if (!absPath.startsWith(ROOT + sep)) {
       res.writeHead(403); res.end('Forbidden'); return;
     }
     const data = await readFile(absPath);

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Pure-CPU Smoke Test: verifies ALL 3 engines, ALL 27 OOD worlds, and ALL 35 included bots load & run cleanly!
+// Load every bundled bot and exercise all 27 OOD worlds.
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -46,7 +47,7 @@ for (const b of allBots) {
       g.step({ red: inst.decide(g.getBotState('red'), BOT_HELPERS_V2), green: opp.decide(g.getBotState('green'), BOT_HELPERS_V2) });
     }
   } else {
-    const g = new UniTankGame({ ...makeSpec({ ...PRESETS.OOD_ICE_FAST, hideConfig: true, maxRoundTime: 10, recordEvents: false }), seed: 101 });
+    const g = new UniTankGame({ spec: PRESETS.OOD_ICE_FAST, seed: 101, hideConfig: true, maxRoundTime: 10, recordEvents: false });
     for (let t = 0; t < 20 && !g.roundOver; t++) {
       g.step({ red: inst.decide(g.getBotState('red', { blind: true }), UNITANK_HELPERS), green: opp.decide(g.getBotState('green', { blind: true }), UNITANK_HELPERS) });
     }
@@ -65,7 +66,8 @@ const worlds = [
   ...Object.entries(MOCK_WORLDS.MOCK_OOD_V3),
 ];
 for (const [name, ov] of worlds) {
-  const g = new UniTankGame({ ...makeSpec({ ...ov, hideConfig: true, maxRoundTime: 10, recordEvents: false }), seed: 202 });
+  const g = new UniTankGame({ spec: ov, seed: 202, hideConfig: true, maxRoundTime: 10, recordEvents: false });
+  assert.deepEqual(g.spec, makeSpec(ov), `Incorrect physics in ${name}`);
   const a = oodFast.create(), b = starter.create();
   for (let t = 0; t < 15 && !g.roundOver; t++) {
     g.step({ red: a.decide(g.getBotState('red', { blind: true }), UNITANK_HELPERS), green: b.decide(g.getBotState('green', { blind: true }), UNITANK_HELPERS) });

@@ -30,7 +30,7 @@ const ANCHOR_LADDERS = {
     { id: 'llm_v1_t3_b',   elo: 1159.1 },
   ],
   v2: [
-    { id: 'v2_fast',       elo: 2070.2 },
+    { id: 'v2_fast',       elo: MANIFEST.champions.find(bot => bot.id === 'v2_fast').elo },
     { id: 'llm_v2_t1_a',   elo: 1791.3 },
     { id: 'llm_v2_t1_b',   elo: 1734.5 },
     { id: 'llm_v2_t1_c',   elo: 1704.6 },
@@ -47,7 +47,11 @@ const ANCHOR_LADDERS = {
 function buildBotIndex() {
   const map = new Map();
   for (const grp of ['champions', 'baselines', 'llm_v1', 'llm_v2', 'ood_anchors']) {
-    for (const b of MANIFEST[grp] || []) map.set(b.id, { ...b, group: grp });
+    for (const b of MANIFEST[grp] || []) {
+      const entry = { ...b, group: grp };
+      map.set(b.id, entry);
+      if (b.alias) map.set(b.alias, entry);
+    }
   }
   map.set('example_my_bot', { id: 'example_my_bot', group: 'example', file: 'bots/example_my_bot.js' });
   return map;
@@ -117,21 +121,27 @@ Usage: node run_elo.mjs --engine <v1|v2|ood> --bot <id|path> [--games <perAnchor
       args[k] = ['games', 'workers', 'seed'].includes(k) ? Number(v) : v;
     }
   }
+  for (const key of ['games', 'workers']) {
+    if (!Number.isSafeInteger(args[key]) || args[key] < 1) throw new Error(`--${key} must be a positive integer.`);
+  }
+  if (!Number.isSafeInteger(args.seed)) throw new Error('--seed must be an integer.');
   const botIndex = buildBotIndex();
   const candPath = resolveBotPath(args.bot, botIndex);
-  const ladder = (ANCHOR_LADDERS[args.engine] || []).filter((a) => resolveBotPath(a.id, botIndex) !== candPath);
-  if (!ladder.length) throw new Error(`Unknown engine "${args.engine}" (use v1, v2, or ood).`);
+  if (!Object.hasOwn(ANCHOR_LADDERS, args.engine)) throw new Error(`Unknown engine "${args.engine}" (use v1, v2, or ood).`);
+  const ladder = ANCHOR_LADDERS[args.engine].filter((a) => resolveBotPath(a.id, botIndex) !== candPath);
 
   const oodWorlds = Object.entries(MOCK_WORLDS.MOCK_OOD_V1).map(([name, overrides]) => ({ name, overrides }));
+  const worlds = args.engine === 'ood' ? oodWorlds : [null];
   const jobs = [];
   for (let ai = 0; ai < ladder.length; ai++) {
     const anc = ladder[ai];
     const ancPath = resolveBotPath(anc.id, botIndex);
     for (let g = 0; g < args.games; g++) {
+      const worldIndex = g % worlds.length;
+      const worldCycle = Math.floor(g / worlds.length);
       jobs.push({
-        anchorId: anc.id, ancPath, swap: (g & 1) === 1,
-        seed: args.seed + ai * 1000 + g * 37,
-        world: args.engine === 'ood' ? oodWorlds[g % oodWorlds.length] : null,
+        anchorId: anc.id, ancPath, swap: (worldIndex + worldCycle) % 2 === 1,
+        seed: args.seed + ai * 1000 + g * 37, world: worlds[worldIndex],
       });
     }
   }
@@ -179,7 +189,7 @@ Usage: node run_elo.mjs --engine <v1|v2|ood> --bot <id|path> [--games <perAnchor
   const { engine, candPath, jobs } = workerData;
   const candMod = (await import(pathToFileURL(candPath).href)).default;
   const ancCache = new Map();
-  let GameCls, helpers, makeSpecFn = null, maxTicks = 2400;
+  let GameCls, helpers, maxTicks = 2400;
   if (engine === 'v1') {
     const m = await import(pathToFileURL(resolve(ROOT, 'engines/v1/game.js')).href);
     GameCls = m.TankTroubleGame; helpers = m.BOT_HELPERS;
@@ -188,8 +198,7 @@ Usage: node run_elo.mjs --engine <v1|v2|ood> --bot <id|path> [--games <perAnchor
     GameCls = m.TankTroubleV2Game; helpers = m.BOT_HELPERS_V2;
   } else {
     const m = await import(pathToFileURL(resolve(ROOT, 'engines/ood/unitank_game.js')).href);
-    const s = await import(pathToFileURL(resolve(ROOT, 'engines/ood/spec.js')).href);
-    GameCls = m.UniTankGame; helpers = m.UNITANK_HELPERS; makeSpecFn = s.makeSpec; maxTicks = 1800;
+    GameCls = m.UniTankGame; helpers = m.UNITANK_HELPERS; maxTicks = 1800;
   }
 
   const out = [];
@@ -201,7 +210,7 @@ Usage: node run_elo.mjs --engine <v1|v2|ood> --bot <id|path> [--games <perAnchor
       ? new GameCls({ seed: job.seed, enablePowerups: false, maxRoundTime: 40, recordEvents: false })
       : engine === 'v2'
         ? new GameCls({ seed: job.seed, maxRoundTime: 40, recordEvents: false })
-        : new GameCls({ ...makeSpecFn({ ...job.world.overrides, hideConfig: true, maxRoundTime: 30, recordEvents: false }), seed: job.seed });
+        : new GameCls({ spec: job.world.overrides, seed: job.seed, hideConfig: true, maxRoundTime: 30, recordEvents: false });
     let ms = 0, ticks = 0;
     const blind = engine === 'ood';
     while (!g.roundOver && g.tick < maxTicks) {

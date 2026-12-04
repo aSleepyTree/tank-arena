@@ -22,11 +22,20 @@ const OOD_PRESET_NAMES = [
   'OOD_RECOIL_POWERUPS', 'OOD_LETHAL_WALL', 'OOD_BOUNCE_WALL', 'OOD_XLAND_ZONES',
 ];
 const FFA_SLOTS = ['red', 'green', 'blue', 'purple'];
+const DEFAULT_MATCHES = {
+  v1: { red: 'v1_fast', green: 'llm_v1_t1_a', ffa: 'llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a' },
+  v2: { red: 'v2_fast', green: 'llm_v2_t1_a', ffa: 'llm_v2_t1_a,llm_v2_t1_b,llm_v2_t1_c,llm_v2_t2_c' },
+  ood: { red: 'ood_fast', green: 'ut_v43_u3' },
+};
 
 function buildBotIndex() {
   const map = new Map();
   for (const grp of ['champions', 'baselines', 'llm_v1', 'llm_v2', 'ood_anchors']) {
-    for (const b of MANIFEST[grp] || []) map.set(b.id, { ...b, group: grp });
+    for (const b of MANIFEST[grp] || []) {
+      const entry = { ...b, group: grp };
+      map.set(b.id, entry);
+      if (b.alias) map.set(b.alias, entry);
+    }
   }
   map.set('example_my_bot', { id: 'example_my_bot', group: 'example', file: 'bots/example_my_bot.js' });
   return map;
@@ -61,8 +70,6 @@ function resolveOodWorlds(worldArg, PRESETS) {
 function parseArgs(argv) {
   const out = {
     engine: 'v1', mode: '1v1', world: 'all_presets',
-    red: 'v1_fast', green: 'llm_v1_t1_a',
-    bots: 'llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a',
     games: 10, workers: 1, seed: 100001, maxTicks: 2400, list: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -98,9 +105,9 @@ Options:
   --engine   v1 | v2 | ood                      (default: v1)
   --mode     1v1 | ffa                          (default: 1v1; ffa supports v1 & v2)
   --world    <preset|MOCK_name|all_presets|all_mock_v1|all_mock_v2|all_mock_v3|all_27>
-  --red      1v1 Red bot ID or .js path         (default: v1_fast)
-  --green    1v1 Green bot ID or .js path       (default: llm_v1_t1_a)
-  --bots     4-FFA comma-separated 4 bots       (default: llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a)
+  --red      1v1 Red bot ID or .js path         (defaults depend on engine)
+  --green    1v1 Green bot ID or .js path       (defaults depend on engine)
+  --bots     4-FFA comma-separated 4 bots       (defaults depend on engine)
   --games    Number of seat-balanced games      (default: 10)
   --workers  CPU worker threads                 (default: 1)
   --seed     Starting random seed               (default: 100001)`);
@@ -112,11 +119,11 @@ Options:
     for (const b of MANIFEST.champions) console.log(`  ${b.id.padEnd(14)} | eng=${b.engine.padEnd(3)} | Elo=${String(b.elo).padEnd(6)} | solo=${b.solo_ms}ms/t | ${b.file}`);
     console.log('\n=== NON-LLM BASELINES (Pure-JS RL & Rule) ===');
     for (const b of MANIFEST.baselines || []) console.log(`  ${b.id.padEnd(24)} | ${b.tier.padEnd(10)} | V1_Elo=${String(b.v1_elo).padStart(6)} | ${b.file}`);
-    console.log('\n=== V1 LLM LADDER (17 bots: 971 -> 2079 Elo) ===');
-    for (const b of MANIFEST.llm_v1) console.log(`  ${b.id.padEnd(24)} | ${b.tier.padEnd(8)} | V1_Elo=${String(b.v1_elo).padStart(6)} | ${b.file}`);
-    console.log('\n=== V2 INERTIA LLM LADDER (11 bots: 1262 -> 1791 Elo) ===');
-    for (const b of MANIFEST.llm_v2) console.log(`  ${b.id.padEnd(24)} | ${b.tier.padEnd(8)} | V2_Elo=${String(b.v2_elo ?? '-').padStart(6)} | ${b.file}`);
-    console.log('\n=== OOD ANCHORS & TEMPLATE ===');
+    console.log('\n=== CLASSIC OPPONENTS (17 bots) ===');
+    for (const b of MANIFEST.llm_v1) console.log(`  ${b.alias.padEnd(24)} | V1_Elo=${String(b.v1_elo).padStart(6)} | ${b.file}`);
+    console.log('\n=== INERTIA OPPONENTS (11 bots) ===');
+    for (const b of MANIFEST.llm_v2) console.log(`  ${b.alias.padEnd(24)} | V2_Elo=${String(b.v2_elo ?? '-').padStart(6)} | ${b.file}`);
+    console.log('\n=== UNITANK REFERENCE OPPONENTS AND BOT TEMPLATE ===');
     for (const b of MANIFEST.ood_anchors) console.log(`  ${b.id.padEnd(24)} | anchor   | OOD_Elo=${String(b.ood_v1_elo).padStart(6)} | ${b.file}`);
     console.log(`  ${'example_my_bot'.padEnd(24)} | starter  | template       | bots/example_my_bot.js`);
     console.log('\n=== OOD WORLDS (27 total) ===');
@@ -126,6 +133,17 @@ Options:
     console.log('  all_mock_v3 (4) :', Object.keys(MOCK_WORLDS.MOCK_OOD_V3).join(', '));
     process.exit(0);
   }
+
+  if (!Object.hasOwn(DEFAULT_MATCHES, args.engine)) throw new Error('Engine must be v1, v2, or ood.');
+  if (!['1v1', 'ffa'].includes(args.mode)) throw new Error('Mode must be 1v1 or ffa.');
+  const defaults = DEFAULT_MATCHES[args.engine];
+  args.red ??= defaults.red;
+  args.green ??= defaults.green;
+  args.bots ??= defaults.ffa;
+  for (const key of ['games', 'workers', 'maxTicks']) {
+    if (!Number.isSafeInteger(args[key]) || args[key] < 1) throw new Error(`--${key} must be a positive integer.`);
+  }
+  if (!Number.isSafeInteger(args.seed)) throw new Error('--seed must be an integer.');
 
   const maxTicks = args.engine === 'ood' && !process.argv.includes('--maxTicks') ? 1800 : args.maxTicks;
   const nWorkers = Math.max(1, Math.min(args.workers || 1, os.cpus().length, args.games));
@@ -178,8 +196,10 @@ Options:
 
   const jobs = [];
   for (let i = 0; i < args.games; i++) {
-    const w = worlds[i % worlds.length];
-    jobs.push({ idx: i, seed: args.seed + i * 37, swap: (i & 1) === 1, world: w });
+    const worldIndex = i % worlds.length;
+    const worldCycle = Math.floor(i / worlds.length);
+    const swap = (worldIndex + worldCycle) % 2 === 1;
+    jobs.push({ idx: i, seed: args.seed + i * 37, swap, world: worlds[worldIndex] });
   }
   const buckets = Array.from({ length: nWorkers }, () => []);
   jobs.forEach((j, idx) => buckets[idx % nWorkers].push(j));
@@ -254,7 +274,7 @@ Options:
   const redMod = (await import(pathToFileURL(redPath).href)).default;
   const greenMod = (await import(pathToFileURL(greenPath).href)).default;
 
-  let GameCls, helpers, makeSpecFn = null;
+  let GameCls, helpers;
   if (engine === 'v1') {
     const m = await import(pathToFileURL(resolve(ROOT, 'engines/v1/game.js')).href);
     GameCls = m.TankTroubleGame; helpers = m.BOT_HELPERS;
@@ -263,8 +283,7 @@ Options:
     GameCls = m.TankTroubleV2Game; helpers = m.BOT_HELPERS_V2;
   } else {
     const m = await import(pathToFileURL(resolve(ROOT, 'engines/ood/unitank_game.js')).href);
-    const s = await import(pathToFileURL(resolve(ROOT, 'engines/ood/spec.js')).href);
-    GameCls = m.UniTankGame; helpers = m.UNITANK_HELPERS; makeSpecFn = s.makeSpec;
+    GameCls = m.UniTankGame; helpers = m.UNITANK_HELPERS;
   }
 
   const out = [];
@@ -276,7 +295,7 @@ Options:
       ? new GameCls({ seed: job.seed, enablePowerups: false, maxRoundTime: 40, recordEvents: false })
       : engine === 'v2'
         ? new GameCls({ seed: job.seed, maxRoundTime: 40, recordEvents: false })
-        : new GameCls({ ...makeSpecFn({ ...job.world.overrides, hideConfig: true, maxRoundTime: 30, recordEvents: false }), seed: job.seed });
+        : new GameCls({ spec: job.world.overrides, seed: job.seed, hideConfig: true, maxRoundTime: 30, recordEvents: false });
 
     const latR = [], latG = [];
     const blind = engine === 'ood';

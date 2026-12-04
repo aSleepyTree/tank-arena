@@ -1,6 +1,6 @@
 # Tank Trouble AI 策略开发说明书（可直接喂给大模型写 Bot）
 
-把本文件内容直接发给任意大模型，让它生成一个 `my_bot.js`，然后用 `node run_arena.mjs`、`node run_elo.mjs` 或浏览器观战页 `node serve.mjs` 即可纯 CPU 立刻开打。
+把本文件内容直接发给任意大模型，让它生成一个 `my_bot.js`，然后用 `node run_arena.mjs`、`node run_elo.mjs` 即可在 CPU 上运行。浏览器观战页可运行内置 bot，也支持人机对战。
 
 ---
 
@@ -83,7 +83,7 @@ export default {
 4. 想用浏览器 60 FPS 实时观战或复盘某个种子：
    ```bash
    node serve.mjs
-   # 打开 http://127.0.0.1:8080/ 选择引擎、策略与 Seed 即可实时观看或手操人机对战
+   # 打开 http://127.0.0.1:8080/web/index.html 选择引擎、策略与 Seed 即可实时观看或手操人机对战
    ```
 
 ---

@@ -25,12 +25,13 @@
 <body>
 <main>
   <a href="/">← Arena home</a>
-  <h1>GT-V31C vs. the squad</h1>
+  <h1 id="match-title">Arena replays</h1>
   <p id="details">Loading recorded matches…</p>
   <canvas id="battle" width="960" height="738" role="img"
-    aria-label="Tank Trouble replay. The ringed tank is the champion. Numbered tanks are the opposing squad."></canvas>
+    aria-label="Tank Trouble match replay"></canvas>
   <div class="controls" id="controls" hidden>
     <select id="match" aria-label="Recorded match">
+      <option value="ffa">Classic white maze · Four-tank free-for-all</option>
       <option value="1v4">1 vs 4 · Four pillars</option>
       <option value="1v8">1 vs 8 · Open arena</option>
     </select>
@@ -44,13 +45,16 @@
     <input type="range" id="timeline" min="0" value="0" aria-label="Replay position">
     <output id="clock" for="timeline"></output>
   </div>
-  <p>The ring marks GT-V31C. Numbered tanks are the squad. Expanding rings mark recorded eliminations.</p>
+  <p id="legend"></p>
 </main>
 <script type="module">
 import { drawReplay } from './champion-replay.js';
+import { drawClassicFfa } from './classic-ffa.js';
 
 const canvas = document.querySelector('#battle');
 const details = document.querySelector('#details');
+const title = document.querySelector('#match-title');
+const legend = document.querySelector('#legend');
 const controls = document.querySelector('#controls');
 const match = document.querySelector('#match');
 const play = document.querySelector('#play');
@@ -59,13 +63,16 @@ const timeline = document.querySelector('#timeline');
 const clock = document.querySelector('#clock');
 
 async function init() {
-  const response = await fetch('./champion-replays.json');
-  if (!response.ok) throw new Error(`Replay load failed (${response.status})`);
-  const replays = await response.json();
+  const [classic, championship] = await Promise.all([
+    fetch('./classic-ffa.json'), fetch('./champion-replays.json'),
+  ]);
+  if (!classic.ok || !championship.ok) throw new Error('Could not load the recorded matches.');
+  const replays = { ffa: await classic.json(), ...await championship.json() };
   const requested = new URLSearchParams(location.search).get('match');
-  if (requested === '1v4' || requested === '1v8') match.value = requested;
+  if (Object.hasOwn(replays, requested)) match.value = requested;
 
   let replay;
+  let render;
   let position = 0;
   let playing = false;
   let lastTime = null;
@@ -82,7 +89,7 @@ async function init() {
       clock.value = elapsed;
       timeline.setAttribute('aria-valuetext', elapsed);
     }
-    drawReplay(canvas, replay, index);
+    render(canvas, replay, index);
   }
 
   function pause() {
@@ -105,11 +112,19 @@ async function init() {
 
   function loadMatch() {
     replay = replays[match.value];
+    const classicFfa = match.value === 'ffa';
+    render = classicFfa ? drawClassicFfa : drawReplay;
     position = 0;
     drawnIndex = -1;
     pause();
     timeline.max = replay.frames.length - 1;
-    details.textContent = `Seed ${replay.seed} · Squad mean Elo ${Math.round(replay.meanElo)} · Champion won ${replay.wins}/${replay.games} trials in this matchup`;
+    title.textContent = classicFfa ? 'Classic four-tank free-for-all' : 'GT-V31C vs. the squad';
+    details.textContent = classicFfa
+      ? `Seed ${replay.seed} · V1 Classic · ${replay.roster.join(' vs. ')}`
+      : `Seed ${replay.seed} · Squad mean Elo ${Math.round(replay.meanElo)} · Champion won ${replay.wins}/${replay.games} trials in this matchup`;
+    legend.textContent = classicFfa
+      ? 'The colors below the maze identify the four bots. Expanding rings mark eliminations.'
+      : 'The ring marks GT-V31C. Numbered tanks are the squad. Expanding rings mark eliminations.';
     paint();
   }
 
