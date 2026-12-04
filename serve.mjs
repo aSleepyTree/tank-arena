@@ -22,8 +22,12 @@ const MIME = {
 
 const server = http.createServer(async (req, res) => {
   try {
-    const rawPath = (req.url || '/').split('?')[0];
-    const relPath = rawPath === '/' ? 'web/index.html' : rawPath.replace(/^\/+/, '');
+    const [rawPath, query] = (req.url || '/').split('?', 2);
+    const params = new URLSearchParams(query);
+    const liveMatch = ['engine', 'world', 'red', 'green', 'seed'].some(key => params.has(key));
+    const relPath = rawPath === '/'
+      ? (liveMatch ? 'web/index.html' : 'web/home.html')
+      : rawPath.replace(/^\/+/, '');
     const absPath = resolve(ROOT, relPath);
     if (!absPath.startsWith(ROOT)) {
       res.writeHead(403); res.end('Forbidden'); return;

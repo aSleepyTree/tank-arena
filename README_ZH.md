@@ -1,50 +1,47 @@
-# Tank Trouble AI Arena（纯 CPU 开箱即用评测与策略套件）
+# Tank Trouble AI Arena
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-0-success.svg)](package.json)
+[English](README.md) · **简体中文** · [看 1v8 围攻](#1v8-围攻) · [本地试玩](#本地试玩)
 
-[English](README.md) | **简体中文**
+**一辆坦克，被四辆围住。** 看原始 V1 榜首搜索策略 **GT-V31C** 在四柱场里闪避交叉火力，逐个击毁围攻车队。
 
-**零第三方依赖、纯 CPU 运行（只需 Node.js >= 18，无需 `npm install`、无需 GPU/Python）** 的坦克动荡（Tank Trouble）AI 竞技与策略评测套件。完整覆盖三套物理引擎（**V1 Classic 标准版**、**V2 Inertia 惯性版**、**OOD / UniTank 27 异构盲测世界**），内置经多锚点循环赛 BT-MLE Elo 标定的超快搜索冠军策略，以及横跨 **971 → 2079 Elo** 的精选 LLM 策略梯队。
+![青色冠军 GT-V31C 躲过来弹，击毁四辆橙色坦克](media/gt-v31c-1v4.gif)
 
----
+*真实 1v4 胜局 · 种子 911346 · 对手平均 2040 Elo · 该阵容共测 30 局，GT-V31C 赢了 2 局。*
 
-## 核心特性
+## 1v8 围攻
 
-- **开箱即用，零依赖纯 CPU**：全仓纯标准 ESM JavaScript（仅约 1.6 MB），克隆后一条 `node` 命令即可启动多核并行对战与逐帧延迟分析。
-- **三套引擎 + 27 个盲测异构物理世界**：一套统一插件接口即可同时评测经典瞬转（V1）、真实惯性漂移（V2）以及完全隐藏物理参数的 27 个 OOD 异构世界（冰面、高弹、连射反弹、后坐力、致死墙、弹力墙、引力/风场/迷雾/传送门/护盾区等）。
-- **第一梯队无掉点提速冠军**：单核无竞争下全部稳压 60Hz 帧预算（16.67 ms）：V1 `4.79 ms/t`（`p95 = 14.31 ms`）、V2 `2.56~3.57 ms/t`（严格 `0-diff`，`p99 = 14.44 ms`）、OOD `1.19 ms/t`（27 世界 `0%` 超帧）。
-- **28 份精选匿名化 LLM 策略梯队**：横跨 **971 → 2079 Elo**（按实力分为 Tier 1 旗舰 / Tier 2 中坚 / Tier 3 入门三档，完整覆盖强推理、通用及弱模型下限对照）。
+![八辆坦克在开阔场地围攻 GT-V31C，冠军击毁四辆后被击中](media/gt-v31c-1v8.gif)
 
----
+*真实 1v8 败局 · 种子 914488 · 对手平均 1970 Elo · 该阵容共测 38 局，GT-V31C 未取胜。*
 
-## 快速开始
+## 本地试玩
 
-> 环境要求：仅需 **Node.js >= 18**（推荐使用 Node 20/22/24）。
+只需 Node.js 18+。纯 CPU，无需安装依赖。
 
 ```bash
-# 1. 一键冒烟自检：验证全部 3 套引擎、27 个 OOD 世界与 36 个策略
-node test_smoke.mjs
-
-# 2. 查看内置的全部策略 ID（附标定 Elo）与 27 个 OOD 盲测世界名称
-node run_arena.mjs --list
-
-# 3. 多核 CPU 开打（支持 1v1、4-FFA 四车混战、OOD 27 世界盲测）
-node run_arena.mjs --engine v1  --red v1_fast  --green llm_v1_t1_a --games 20 --workers 4
-node run_arena.mjs --engine v1  --mode ffa --bots llm_v1_t1_c,llm_v1_t1_a,llm_v1_t1_e,llm_v1_t2_a --games 12 --workers 4
-node run_arena.mjs --engine v2  --red v2_fast  --green llm_v2_t1_a --games 20 --workers 4
-node run_arena.mjs --engine ood --world all_mock_v1 --red ood_fast --green ut_v43_u3 --games 16 --workers 4
-
-# 4. 一键锚定循环赛估算你自定义策略的 Elo 分数（支持 v1 / v2 / ood）
-node run_elo.mjs --engine v1 --bot ./bots/example_my_bot.js --games 10 --workers 4
-
-# 5. 启动零依赖 60 FPS 浏览器实时观战页（支持选引擎/世界/策略观战，或手操 WASD+空格 人机对战）
+git clone https://github.com/aSleepyTree/tank-trouble-arena.git
+cd tank-trouble-arena
 node serve.mjs
-# 浏览器打开 http://127.0.0.1:8080/
 ```
 
-> 完整观测字段与辅助函数手册见 [`BOT_GUIDE.md`](BOT_GUIDE.md)。`bots/baselines/` 另附纯 JS CPU 神经网络 RL 标杆 `alphatank_ego`（`2225 Elo`）与经典规则基线 `pro_tactician`（`1869 Elo`），可一键同台对比「规则 → LLM → RL → 搜索冠军」四代范式。
+服务启动后，[打开竞技场首页](http://127.0.0.1:8080/)。你可以看两场 1vN 录像，最低以 0.25 倍速慢放，也能开一场新的 [1v1 单挑](media/arena-duel.gif)。点 **Challenge a bot** 就能亲自上场，**WASD** 移动、**空格**开火。
+
+## 换个规则，再打一场
+
+| 模式 | 看点 |
+| --- | --- |
+| **V1 Classic** | 经典瞬转，狭窄路口的走位和借墙反弹。 |
+| **V2 Inertia** | 坦克带惯性，掉头和刹车都要提前。 |
+| **UniTank** | 27 个异构物理世界，策略得在规则参数隐藏的情况下适应冰面、弹力墙或引力区。 |
+
+内置搜索冠军、规则基线、纯 JS 强化学习基线和 28 个 LLM 策略。用 [策略接口指南](BOT_GUIDE.md) 写自己的 bot，再跑锚定 Elo。
+
+```bash
+npm test                  # 38 个策略，27 个盲测世界
+npm run bench:ffa         # 四车混战
+npm run bench:ood         # 跨物理规则对战
+npm run elo:example       # 给示例策略估 Elo
+```
 
 ### 常用 CLI 参数
 
