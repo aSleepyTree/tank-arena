@@ -7,7 +7,7 @@ import { ratedWorlds, runRatedDuels } from './rated_duels.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const MANIFEST = JSON.parse(readFileSync(new URL('./bots_manifest.json', import.meta.url), 'utf8'));
-const RATINGS = JSON.parse(readFileSync(new URL('./docs/elo-v1.1.0.json', import.meta.url), 'utf8'));
+const RATINGS = JSON.parse(readFileSync(new URL('./docs/elo-v1.2.0.json', import.meta.url), 'utf8'));
 
 function buildBotIndex() {
   const map = new Map();

@@ -57,27 +57,28 @@ Instant turns and bank shots. **SOTAAAAA** is the default opponent in Classic mo
 
 | Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 2027.6 |
-| 2 | [AlphaTank V6.5 · ASleepyTree](bots/baselines/alphatank_ego.js) | `alphatank_ego` | 1775.9 |
-| 3 | [Gemini 4 Hydrogen · Ricochet and evasion](bots/baselines/pro_tactician.js) | `pro_tactician` | 1732.8 |
-| 4 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 1670.0 |
-| 5 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1640.8 |
-| 6 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1633.9 |
-| 7 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1616.5 |
-| 8 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1599.3 |
-| 9 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1583.6 |
-| 10 | [Gemini 4 Hydrogen · Classic entry](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1566.9 |
-| 11 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1540.0 |
-| 12 | [Doubao Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1445.8 |
-| 13 | [DeepSeek V4.1 Flash · Reasoning](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1421.1 |
-| 14 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1406.6 |
-| 15 | [Qwen 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1381.0 |
-| 16 | [GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1370.1 |
-| 17 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1364.5 |
-| 18 | [Doubao Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1347.6 |
-| 19 | [DeepSeek V4.1 Flash · Direct](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1265.8 |
-| 20 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1077.7 |
-| 21 | [Doubao Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 1032.5 |
+| 1 | [SOTAAAAA v2 · ASleepyTree · GPT-6.3 Astra](bots/champions/bot_v1_next.js) | `sotaaaaa-v2` | 2062.3 |
+| 2 | [SOTAAAAA · ASleepyTree](bots/champions/bot_v1_fast.js) | `sotaaaaa` | 1975.9 |
+| 3 | [AlphaTank V6.5 · ASleepyTree](bots/baselines/alphatank_ego.js) | `alphatank_ego` | 1727.5 |
+| 4 | [Gemini 4 Hydrogen · Ricochet and evasion](bots/baselines/pro_tactician.js) | `pro_tactician` | 1692.4 |
+| 5 | [GPT-6.2 Sol](bots/llm_v1/llm_v1_t1_a.js) | `classic-advanced-1` | 1645.3 |
+| 6 | [Gemini 4 Argon](bots/llm_v1/llm_v1_t1_f.js) | `classic-advanced-6` | 1611.6 |
+| 7 | [GPT-6.2 Astra](bots/llm_v1/llm_v1_t1_b.js) | `classic-advanced-2` | 1599.8 |
+| 8 | [Gemini 4 Carbon](bots/llm_v1/llm_v1_t1_c.js) | `classic-advanced-3` | 1582.9 |
+| 9 | [Claude Opus 5.5](bots/llm_v1/llm_v1_t1_e.js) | `classic-advanced-5` | 1581.6 |
+| 10 | [Claude Sonnet 5.5](bots/llm_v1/llm_v1_t1_g.js) | `classic-advanced-7` | 1570.1 |
+| 11 | [Gemini 4 Hydrogen · Classic entry](bots/llm_v1/llm_v1_t1_d.js) | `classic-advanced-4` | 1542.3 |
+| 12 | [Gemini 3.8 Flash](bots/llm_v1/llm_v1_t2_b.js) | `classic-intermediate-2` | 1511.0 |
+| 13 | [Doubao Seed 2.1 Lite](bots/llm_v1/llm_v1_t2_c.js) | `classic-intermediate-3` | 1421.1 |
+| 14 | [DeepSeek V4.1 Flash · Reasoning](bots/llm_v1/llm_v1_t2_a.js) | `classic-intermediate-1` | 1394.1 |
+| 15 | [Kimi K2.6](bots/llm_v1/llm_v1_t2_e.js) | `classic-intermediate-5` | 1383.7 |
+| 16 | [Qwen 3.8 Max](bots/llm_v1/llm_v1_t2_d.js) | `classic-intermediate-4` | 1363.9 |
+| 17 | [GLM 5.3](bots/llm_v1/llm_v1_t2_f.js) | `classic-intermediate-6` | 1351.8 |
+| 18 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1347.7 |
+| 19 | [Doubao Seed 2.1 Pro](bots/llm_v1/llm_v1_t2_g.js) | `classic-intermediate-7` | 1324.3 |
+| 20 | [DeepSeek V4.1 Flash · Direct](bots/llm_v1/llm_v1_t3_a.js) | `classic-starter-1` | 1243.3 |
+| 21 | [GPT-6 Luna](bots/llm_v1/llm_v1_t3_b.js) | `classic-starter-2` | 1054.7 |
+| 22 | [Doubao Seed 2.0 Lite](bots/llm_v1/llm_v1_t3_c.js) | `classic-starter-3` | 1012.6 |
 
 ### V2 Inertia
 
@@ -85,19 +86,20 @@ Tanks carry momentum, so strategies have to plan their turns and stops.
 
 | Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · Inertia · ASleepyTree](bots/champions/bot_v2_fast.js) | `sotaaaaa-inertia` | 1897.4 |
-| 2 | [Claude Opus 5.5](bots/llm_v2/llm_v2_t1_d.js) | `inertia-advanced-4` | 1710.6 |
-| 3 | [Gemini 4 Argon](bots/llm_v2/llm_v2_t1_b.js) | `inertia-advanced-2` | 1661.6 |
-| 4 | [GPT-6.2 Astra](bots/llm_v2/llm_v2_t1_a.js) | `inertia-advanced-1` | 1641.6 |
-| 5 | [GPT-6.2 Sol](bots/llm_v2/llm_v2_t1_c.js) | `inertia-advanced-3` | 1594.9 |
-| 6 | [Gemini 4 Carbon](bots/llm_v2/llm_v2_t1_e.js) | `inertia-advanced-5` | 1518.2 |
-| 7 | [Doubao Seed 2.1 Lite](bots/llm_v2/llm_v2_t2_b.js) | `inertia-intermediate-2` | 1468.7 |
-| 8 | [Claude Sonnet 5.5](bots/llm_v2/llm_v2_t1_f.js) | `inertia-advanced-6` | 1450.8 |
-| 9 | [DeepSeek V4.1 Flash · Arena](bots/llm_v2/llm_v2_t2_a.js) | `inertia-intermediate-1` | 1434.8 |
-| 10 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1358.3 |
-| 11 | [GPT-6 Luna](bots/llm_v2/llm_v2_t2_e.js) | `inertia-intermediate-5` | 1338.7 |
-| 12 | [Gemini 3.8 Flash](bots/llm_v2/llm_v2_t2_c.js) | `inertia-intermediate-3` | 1304.7 |
-| 13 | [DeepSeek V4.1 Flash · Inertia match](bots/llm_v2/llm_v2_t2_d.js) | `inertia-intermediate-4` | 1119.7 |
+| 1 | [SOTAAAAA v2 · Inertia · ASleepyTree · GPT-6.3 Astra](bots/champions/bot_v2_next.js) | `sotaaaaa-inertia-v2` | 1853.6 |
+| 2 | [SOTAAAAA · Inertia · ASleepyTree](bots/champions/bot_v2_fast.js) | `sotaaaaa-inertia` | 1844.3 |
+| 3 | [Claude Opus 5.5](bots/llm_v2/llm_v2_t1_d.js) | `inertia-advanced-4` | 1676.7 |
+| 4 | [Gemini 4 Argon](bots/llm_v2/llm_v2_t1_b.js) | `inertia-advanced-2` | 1636.3 |
+| 5 | [GPT-6.2 Astra](bots/llm_v2/llm_v2_t1_a.js) | `inertia-advanced-1` | 1613.9 |
+| 6 | [GPT-6.2 Sol](bots/llm_v2/llm_v2_t1_c.js) | `inertia-advanced-3` | 1566.5 |
+| 7 | [Gemini 4 Carbon](bots/llm_v2/llm_v2_t1_e.js) | `inertia-advanced-5` | 1484.5 |
+| 8 | [Doubao Seed 2.1 Lite](bots/llm_v2/llm_v2_t2_b.js) | `inertia-intermediate-2` | 1446.7 |
+| 9 | [Claude Sonnet 5.5](bots/llm_v2/llm_v2_t1_f.js) | `inertia-advanced-6` | 1429.5 |
+| 10 | [DeepSeek V4.1 Flash · Arena](bots/llm_v2/llm_v2_t2_a.js) | `inertia-intermediate-1` | 1410.2 |
+| 11 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1336.2 |
+| 12 | [GPT-6 Luna](bots/llm_v2/llm_v2_t2_e.js) | `inertia-intermediate-5` | 1312.9 |
+| 13 | [Gemini 3.8 Flash](bots/llm_v2/llm_v2_t2_c.js) | `inertia-intermediate-3` | 1286.5 |
+| 14 | [DeepSeek V4.1 Flash · Inertia match](bots/llm_v2/llm_v2_t2_d.js) | `inertia-intermediate-4` | 1102.3 |
 
 ### UniTank · Generalization Engine
 
@@ -105,12 +107,13 @@ The same bot plays across worlds with different physics. It watches how tanks mo
 
 | Rank | Strategy / Model | Run ID | Elo |
 | ---: | --- | --- | ---: |
-| 1 | [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 1604.8 |
-| 2 | [SysID-V4.6 U1 · ASleepyTree](bots/ood_archive/ut_v46_u1.js) | `ut_v46_u1` | 1575.3 |
-| 3 | [SysID-V4.5 U1 · ASleepyTree](bots/ood_archive/ut_v45_u1.js) | `ut_v45_u1` | 1567.0 |
-| 4 | [SysID-V4.3 U3 · ASleepyTree](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 1530.5 |
-| 5 | [SysID-V4 U1 · ASleepyTree](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 1483.5 |
-| 6 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1239.0 |
+| 1 | [SOTAAAAA · UniTank · ASleepyTree](bots/champions/ood/ood_clean.js) | `sotaaaaa-unitank` | 1589.7 |
+| 2 | [SOTAAAAA v2 · UniTank · ASleepyTree · GPT-6.3 Astra](bots/champions/ood_next/ood_next.js) | `sotaaaaa-unitank-v2` | 1589.1 |
+| 3 | [SysID-V4.6 U1 · ASleepyTree](bots/ood_archive/ut_v46_u1.js) | `ut_v46_u1` | 1562.7 |
+| 4 | [SysID-V4.5 U1 · ASleepyTree](bots/ood_archive/ut_v45_u1.js) | `ut_v45_u1` | 1553.2 |
+| 5 | [SysID-V4.3 U3 · ASleepyTree](bots/ood_anchors/ut_v43_u3.js) | `ut_v43_u3` | 1514.7 |
+| 6 | [SysID-V4 U1 · ASleepyTree](bots/ood_anchors/ut_v4_u1.js) | `ut_v4_u1` | 1470.0 |
+| 7 | [Example Starter Bot](bots/example_my_bot.js) | `example_my_bot` | 1220.5 |
 
 ## Challenge SOTAAAAA and submit your strategy
 
@@ -132,6 +135,8 @@ node run_elo.mjs --engine v1 --bot ./my_bot.js --games 64 --seed 300001 --worker
 - **Head-to-head win rate** is wins divided by all games. Also report the **match score**, which counts each draw as half a win. A score above 50% means your strategy led that match.
 - **Elo** uses fixed opponent ratings from the same engine’s standings. For a candidate rated `R` and an opponent rated `A`, expected score is `1 / (1 + 10^((A - R) / 400))`. The ladder jointly fits all results with a half-point of smoothing per side and matchup. The submission tool fits only the candidate rating and reports an approximate 95% confidence interval. Set `--games` per opponent to an even number in Classic and Inertia, or a multiple of 54 in UniTank so all 27 worlds are played from both spawn sides. [Elo evaluator](run_elo.mjs)
 
-The standings use a round robin. Each pair swaps spawn sides on every map. Classic and Inertia play 16 games per pairing, and UniTank plays 108 across 27 worlds. Some strategies use randomness or time-limited search, so reruns can vary. [Match records and settings](docs/elo-v1.1.0.json)
+The standings use a round robin. Each pair swaps spawn sides on every map. Classic and Inertia play 16 games per pairing, and UniTank plays 108 across 27 worlds. Some strategies use randomness or time-limited search, so reruns can vary. [Match records and settings](docs/elo-v1.2.0.json)
+
+All built-in champion strategies rely on standard physics without wall-clipping exploits; collision rules are enforced by `engines/v1/physics.js` and verified in `test_physics.mjs`.
 
 [See the bot interface and starter example](BOT_GUIDE.md)

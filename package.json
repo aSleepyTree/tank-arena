@@ -1,6 +1,6 @@
 {
   "name": "tank-arena",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "license": "MIT",
   "type": "module",
   "description": "Tank Arena simulator for Classic, Inertia, and 27 UniTank worlds, with local multiplayer and built-in strategies",
